@@ -1,0 +1,27 @@
+name: APK bauen
+# Baut die Test-APK. Herunterladen: Actions > letzter Lauf > Artifacts > splashh-apk
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'claude/**']
+    paths-ignore: ['**.md', 'entwuerfe/**', '.claude/**']
+permissions:
+  contents: read
+concurrency:
+  group: apk-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - run: npm ci
+      - run: npm test
+      - run: bash tools/apk.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: splashh-apk, path: splashh.apk, retention-days: 30 }

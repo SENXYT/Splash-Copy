@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { GameModule } from '../src/core/types';
 import { META } from '../src/games/meta';
 const mods = import.meta.glob<{ default: GameModule }>('../src/games/*/index.tsx', { eager: true });
-const MIN: Record<string, number> = { lupe: 25, raetsel: 25, zufall: 0 };
+const MIN: Record<string, number> = { lupe: 25, raetsel: 25, zufall: 0, werwolf: 0 };
 const norm = (s: string) => s.toLowerCase().replace(/[^a-zäöüß0-9]/g, '');
 /** Hauptfeld = erstes Textfeld eines Eintrags: daran werden Dubletten erkannt */
 const haupt = (v: any): string => typeof v === 'string' ? v : String(Object.values(v).find(x => typeof x === 'string') ?? JSON.stringify(v));

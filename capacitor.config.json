@@ -1,0 +1,15 @@
+{
+  "appId": "de.splashh.app",
+  "appName": "Splashh",
+  "webDir": "dist",
+  "backgroundColor": "#17110f",
+  "android": {
+    "backgroundColor": "#17110f"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "style": "DARK"
+    }
+  }
+}

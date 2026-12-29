@@ -3,13 +3,13 @@
 @import '@fontsource/jersey-10/400.css';
 :root{--k:#17110f;--p:#f4e9d2;--rot:#ff4b2b;--gelb:#ffd21f;--a:var(--rot);--b:var(--gelb);--sh:#0002;
 /* je Spiel gesetzt: */--c:#ff4b2b;--ci:#17110f;--cr:#ffd21f;
---st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);color-scheme:dark}
+--st:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--sb:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px));--sl:var(--safe-area-inset-left,env(safe-area-inset-left,0px));--sr:var(--safe-area-inset-right,env(safe-area-inset-right,0px));color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{font-size:17px;height:100%}html.gross{font-size:21px}
 body{margin:0;height:100%;background:var(--k);color:var(--p);font:500 1rem/1.35 'Familjen Grotesk Variable',sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #app{height:100%;height:100dvh;overflow:hidden;position:relative}
 /* Papierkorn: ein vorgerendertes Muster statt Live-Filter, damit es auf Handys flüssig bleibt */
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.11;background:url(../ui/korn.png) 0 0/256px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.07;background:url(../ui/korn.png) 0 0/256px}
 button,input,textarea,select{font:inherit;color:inherit;border:0;background:none;border-radius:0;margin:0}button{cursor:pointer;touch-action:manipulation;padding:0}
 input,textarea{-webkit-user-select:text;user-select:text}:focus-visible{outline:4px solid currentColor;outline-offset:-4px}
 h1,h2,h3,p{margin:0}
