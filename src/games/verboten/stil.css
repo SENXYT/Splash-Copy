@@ -1,0 +1,29 @@
+.g-verboten-t0{background:var(--rot);color:var(--k)}.g-verboten-t1{background:var(--gelb);color:var(--k)}.g-verboten-t2{background:#f29bb2;color:var(--k)}.g-verboten-t3{background:#2b59c3;color:var(--p)}
+.g-verboten-zahl{display:flex;flex-wrap:wrap;gap:.4rem}.g-verboten-zahl span{padding:.2rem .7rem;font-weight:700}.g-verboten-zahl b{font-size:1.5rem}
+.g-verboten-leute{display:grid;grid-template-columns:minmax(0,1fr);gap:.3rem}.g-verboten-leute.viele{grid-template-columns:repeat(auto-fill,minmax(min(46%,11rem),1fr))}
+.g-verboten-leute button{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:3.2rem;padding:.3rem .7rem;text-align:left}
+.g-verboten-leute .h{font-size:1.5rem;font-stretch:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.g-verboten-leute.viele .h{font-size:1.15rem}.g-verboten-leute small{font-weight:700;font-size:.8rem;flex:none}
+.g-verboten-stand{display:flex;gap:.4rem;flex:none}.g-verboten-stand div{flex:1;display:flex;flex-direction:column;align-items:center;padding:.4rem;font-weight:700;border-bottom:6px solid #0000}.g-verboten-stand div.an{border-color:var(--k);outline:3px solid var(--k)}.g-verboten-stand b{font-size:2.6rem}
+.g-verboten-bild{width:min(46vh,70%,20rem);aspect-ratio:1;margin:auto -.5rem -1rem auto;flex:0 1 auto;min-height:0}
+.g-verboten-kopf{display:flex;justify-content:space-between;align-items:center;gap:1rem;width:100%}.g-verboten-kopf .ziff{font-size:2rem;color:var(--gelb)}
+.g-verboten .uhr.klein{flex:none}
+.g-verboten-karte{flex:1 0 auto;display:flex;flex-direction:column;background:var(--p);color:var(--k)}
+.g-verboten-wort{background:#9fd6c2;padding:.8rem .9rem 1rem;display:flex;flex-direction:column;gap:.3rem}
+.g-verboten-karte ul{list-style:none;margin:0;padding:.3rem .9rem .6rem;flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+.g-verboten-karte li{font-size:clamp(1.5rem,7.5vw,2.8rem);font-stretch:70%;padding:.3rem 0 .3rem 2.1rem;position:relative;border-bottom:2px solid #17110f2e;overflow-wrap:anywhere}.g-verboten-karte li:last-child{border:0}
+.g-verboten-karte li::before,.g-verboten-karte li::after{content:"";position:absolute;left:0;top:50%;width:1.35rem;height:.34rem;margin-top:-.17rem;background:var(--rot);transform:rotate(45deg)}.g-verboten-karte li::after{transform:rotate(-45deg)}
+.g-verboten .btn.g-verboten-ja{background:#9fd6c2;color:var(--k)}
+/* Auflösung: zwei Streifen Klebeband klatschen als X auf den Mund */
+.g-verboten-mund{display:block;width:100%;overflow:visible}
+.g-verboten-band{transform-origin:100px 62px;animation:g-verboten-klatsch .26s .12s both cubic-bezier(.5,0,1,.6)}.g-verboten-band.b1{animation-delay:.36s}
+@keyframes g-verboten-klatsch{from{transform:scale(3) translateY(-30px);opacity:0}70%{opacity:1}to{transform:none;opacity:1}}
+.g-verboten-blitz{position:absolute;inset:0;display:flex;align-items:center;padding:8%;pointer-events:none;z-index:4;animation:g-verboten-weg .9s .2s both}.g-verboten-blitz .g-verboten-band{animation-duration:.14s;animation-delay:0s}
+@keyframes g-verboten-weg{60%{opacity:1}to{opacity:0;visibility:hidden}}
+.g-verboten-aus{display:flex;align-items:center;gap:1rem;flex:none;animation:g-verboten-wackel .3s .62s steps(4)}.g-verboten-aus svg{flex:1 1 60%;max-width:18rem}.g-verboten-aus div{flex:none;text-align:right;margin-left:auto}.g-verboten-aus b{font-size:6rem;display:block}
+@keyframes g-verboten-wackel{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.g-verboten-liste{display:flex;flex-direction:column;flex:none}
+.g-verboten-liste button{display:flex;justify-content:space-between;align-items:center;gap:.6rem;min-height:3.2rem;padding:.3rem .8rem;text-align:left;background:var(--p);color:var(--k);border-bottom:3px solid var(--k);font-weight:700;font-size:1.15rem}
+.g-verboten-liste small{display:block;font-size:.85rem;font-weight:500}.g-verboten-liste b{font-size:2rem;flex:none}
+.g-verboten-liste [data-erg=verboten]{background:var(--rot)}.g-verboten-liste [data-erg=weiter]{background:var(--k);color:var(--p);border-bottom-color:var(--p)}
+@media(orientation:landscape) and (max-height:540px){.g-verboten-karte{flex-direction:row;flex:1}.g-verboten-wort{flex:1;justify-content:center}.g-verboten-karte ul{flex:1}.g-verboten-karte li{font-size:1.35rem;padding-block:.1rem}.g-verboten-bild{display:none}.g-verboten-aus b{font-size:3.6rem}.g-verboten-aus svg{max-width:11rem}.g-verboten .uhr.klein{font-size:2rem}}
+@media(max-height:700px) and (orientation:portrait){.g-verboten-karte li{font-size:1.5rem;padding-block:.15rem}.g-verboten-wort{padding-block:.4rem .6rem}}

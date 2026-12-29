@@ -1,0 +1,27 @@
+.g-wette-t0{background:var(--rot);color:var(--k)}.g-wette-t1{background:#2b59c3;color:var(--p)}.g-wette-t2{background:#f29bb2;color:var(--k)}.g-wette-t3{background:#9fd6c2;color:var(--k)}
+.g-wette-leute{display:grid;grid-template-columns:minmax(0,1fr);gap:.3rem}.g-wette-leute.viele{grid-template-columns:repeat(auto-fill,minmax(min(46%,11rem),1fr))}
+.g-wette-leute button{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:3.2rem;padding:.3rem .7rem;text-align:left}
+.g-wette-leute .h{font-size:1.5rem;font-stretch:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.g-wette-leute.viele .h{font-size:1.15rem}.g-wette-leute small{font-weight:700;font-size:.8rem;flex:none}
+.g-wette-zettel{flex:none;background:var(--gelb);color:var(--k);padding:.8rem .9rem 1rem;display:flex;flex-direction:column;gap:.4rem}
+.g-wette-aufgabe.frage{font-size:clamp(1.35rem,5.6vw,2.4rem)}
+.g-wette-reihe{flex:none;display:flex;flex-direction:column;gap:.3rem;border-top:3px solid var(--p);padding-top:.5rem}
+.g-wette-name{padding:.3rem .7rem;display:flex;flex-direction:column}.g-wette-name b{font-size:1.4rem;font-stretch:75%}.g-wette-name small{font-weight:700;font-size:.82rem}
+.g-wette-tipp,.g-wette-chips{display:flex;gap:.3rem}
+.g-wette-tipp button{flex:1;min-height:3rem;border:3px solid var(--p);font-weight:700;padding:.2rem .4rem}.g-wette-tipp [aria-pressed=true]{background:var(--p);color:var(--k)}
+.g-wette-chips button{flex:1;min-height:3rem;display:flex;align-items:center;justify-content:center;gap:.4rem;border:3px solid #f4e9d255}.g-wette-chips [aria-pressed=true]{border-color:var(--gelb)}.g-wette-chips button[disabled]{opacity:.45}
+.g-wette-chips .g-wette-chip{width:2.6rem}.g-wette-chips b{font-size:1.7rem}.g-wette-chips span{display:flex}
+.g-wette-chip{display:block;width:100%}.g-wette-stapel>span:last-child{margin-top:0}
+.g-wette-stand{display:flex;gap:.4rem;flex:none}.g-wette-stand div{flex:1;display:flex;flex-direction:column;align-items:center;padding:.4rem;font-weight:700;overflow:hidden}.g-wette-stand b{font-size:2.6rem}
+/* Auflösung: Chips krachen auf den Stapel, falsche Stapel kippen um */
+.g-wette-tisch{flex:1 0 auto;min-height:13rem;display:flex;align-items:flex-end;justify-content:center;gap:.6rem;background:var(--k);color:var(--p);padding:1rem .6rem .7rem;animation:g-wette-beben .3s .9s steps(4)}
+.g-wette-platz{flex:1;max-width:8rem;display:flex;flex-direction:column;align-items:center;gap:.3rem}.g-wette-platz>b{font-size:3.4rem;color:var(--gelb);animation:g-wette-zahl .25s 1.15s both}.g-wette-platz.weg>b{color:var(--rot)}
+.g-wette-platz>span{width:100%;text-align:center;font-weight:700;padding:.2rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g-wette-stapel{width:100%;max-width:7rem;display:flex;flex-direction:column-reverse;min-height:6rem;justify-content:flex-start}
+.g-wette-stapel>span{display:block;margin-top:-.9rem;animation:g-wette-fall .3s both cubic-bezier(.5,0,1,.7)}
+.g-wette-platz.weg .g-wette-stapel{animation:g-wette-kipp .4s 1.1s both ease-in}
+@keyframes g-wette-fall{from{transform:translateY(-55vh) rotate(-25deg);opacity:0}30%{opacity:1}to{transform:none}}
+@keyframes g-wette-beben{25%{transform:translateY(8px)}50%{transform:translate(-5px,-3px)}75%{transform:translate(5px,2px)}}
+@keyframes g-wette-kipp{to{transform:rotate(16deg) translate(12px,8px);opacity:.45}}
+@keyframes g-wette-zahl{from{transform:scale(3);opacity:0}}
+.g-wette-bild{width:min(40vw,10rem);aspect-ratio:1;align-self:center;flex:none}
+@media(orientation:landscape) and (max-height:540px){.g-wette-bild{display:none}.g-wette-tisch{min-height:10rem;padding-top:.4rem}.g-wette-platz>b{font-size:2.2rem}.g-wette .uhr{font-size:4rem}.g-wette-reihe{flex-direction:row;flex-wrap:wrap}.g-wette-name{width:100%}.g-wette-tipp{flex:1 1 55%}.g-wette-chips{flex:1 1 40%}.g-wette-chips .g-wette-chip{width:1.6rem}.g-wette-stapel{max-width:4.5rem;min-height:4rem}.g-wette-stapel>span{margin-top:-.6rem}}
