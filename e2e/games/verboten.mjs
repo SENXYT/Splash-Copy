@@ -23,7 +23,7 @@ const lauf = async b => {
       const karte = (await b.zustand()).karte, text = (await b.p.locator('.g-verboten-karte').innerText()).toUpperCase();
       for (const w of [karte.w, ...karte.v]) if (!text.includes(w.toUpperCase())) b.fehler.push('Karte unvollständig: ' + w);
       if (zug === 0) await b.bild('zug');
-      const rater = teams.flat().find(i => i !== wer);
+      const rater = teams.flat().find(i => i !== wer && i !== teams[(zug + 1) % teams.length][0]); // wer aufpasst, sieht die Karte und darf nicht raten
       const richtig = async () => { await b.tip('richtig'); if (solo) { if (zug === 0) await b.bild('wer'); await b.p.locator(`[data-t=name][data-id=${rater}]`).click(); } };
       if (zug === 1) { await b.tip('verboten'); await b.p.waitForTimeout(350); await b.bild('buzzer'); } else { await richtig(); await richtig(); await b.tip('verboten'); }
       await b.tip('passen');

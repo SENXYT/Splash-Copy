@@ -98,7 +98,7 @@ function Bilanz({ g }: { g: G<S, Begriff> }) {
     g.set(s.dran < s.teams.length - 1 ? { phase: 'bereit', dran: s.dran + 1, protokoll: [], karte: null } : { phase: 'runde', karte: null });
   };
   if (frage != null) return <Screen titel={`Wer hat „${s.protokoll[frage].w}“ erraten?`} klasse="g-verboten" fuss={<Btn art="neben" t="doch-nicht" onClick={() => setFrage(null)}>Doch niemand</Btn>}>
-    <Namen players={g.players.filter(p => p.id !== wer)} onPick={id => { setze(frage, 'richtig', id); setFrage(null); }} />
+    <Namen players={g.players.filter(p => p.id !== wer && p.id !== s.teams[(s.dran + 1) % s.teams.length][0])} onPick={id => { setze(frage, 'richtig', id); setFrage(null); }} />
   </Screen>;
   return <Screen ton="farbe" titel="Zeit um" klasse="g-verboten" fuss={<Btn t="werten" onClick={vergeben}>Punkte vergeben</Btn>}>
     <div class="g-verboten-aus">
