@@ -1,0 +1,7 @@
+/* Auflösung: Figur schiebt sich hoch, dann kracht der Stempel */
+.g-imposter-plakat{position:relative;display:flex;flex-direction:column;min-height:min(44vh,20rem);flex:none;overflow:hidden;margin-inline:-1rem;padding-inline:1rem}
+.g-imposter-plakat .art{width:min(62%,22rem);aspect-ratio:1;margin:-1rem auto -1.5rem;animation:g-imposter-hoch .6s .15s both cubic-bezier(.2,1.2,.4,1);flex:none}
+.g-imposter-plakat .stempel{position:absolute;bottom:.9rem;right:.8rem}
+
+@keyframes g-imposter-hoch{from{transform:translateY(105%)}}
+@media(orientation:landscape) and (max-height:540px){.g-imposter-plakat{min-height:0;padding-bottom:.6rem}.g-imposter-plakat .art{display:none}.g-imposter-plakat .stempel{position:static;align-self:flex-start;margin:.7rem 0 .3rem .4rem;font-size:2.6rem}}
