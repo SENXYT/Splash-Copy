@@ -77,7 +77,7 @@ export const angehalten = () => halt;
 /** Alle Uhren anhalten, z. B. wenn die App in den Hintergrund geht */
 export function anhalten(x: boolean) { halt = x; if (x) sichern(); haltSubs.forEach(f => f()); melden(); }
 export function useHalt() { const [, f] = useReducer((x: number) => x + 1, 0); useEffect(() => { const h = () => f(0); haltSubs.add(h); return () => { haltSubs.delete(h); }; }, []); return halt; }
-export const tempo = () => { try { return Number(localStorage.getItem('splashh-tempo')) || 1; } catch { return 1; } };
+const tempo = () => { try { return Number(localStorage.getItem('splashh-tempo')) || 1; } catch { return 1; } };
 export interface Uhr { left: number; total: number; run: boolean; aus: boolean; start(): void; stop(): void; reset(sek?: number): void; plus(sek: number): void }
 /**
  * Timer, der Schließen und Fortsetzen übersteht. Pro Schlüssel nur an EINER Stelle benutzen.

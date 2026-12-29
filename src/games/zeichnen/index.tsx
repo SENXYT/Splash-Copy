@@ -30,7 +30,7 @@ function Wahl({ g }: { g: G<S, Begriff> }) {
 /** Begriff nochmal ansehen: nur solange gehalten wird im DOM */
 function Spicken({ wort }: { wort: string }) {
   const [auf, setAuf] = useState(false);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!auf) return; const zu = () => setAuf(false);
     addEventListener('pointerup', zu); addEventListener('pointercancel', zu); addEventListener('blur', zu); document.addEventListener('visibilitychange', zu);
     return () => { removeEventListener('pointerup', zu); removeEventListener('pointercancel', zu); removeEventListener('blur', zu); document.removeEventListener('visibilitychange', zu); };

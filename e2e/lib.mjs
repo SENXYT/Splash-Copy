@@ -61,7 +61,7 @@ export class Bot {
 export async function spiele(id, n, { opt = {}, tempo = 30, format = 'handy', bilder, gross = false } = {}, fn) {
   const b = await start(), [width, height] = FORMATE[format], ctx = await b.newContext({ viewport: { width, height }, hasTouch: true, serviceWorkers: 'block' }), page = await ctx.newPage(), bot = new Bot(page, id, n, bilder);
   page.on('pageerror', e => bot.fehler.push('JS: ' + e.message)); page.on('console', m => m.type() === 'error' && bot.fehler.push('Konsole: ' + m.text().slice(0, 200)));
-  await ctx.addInitScript(([id, namen, opt, tempo, gross]) => { localStorage.setItem('splashh-tempo', tempo); if (localStorage.getItem('splashh1')) return; const spieler = namen.map((name, i) => ({ id: 'p' + (i + 1), name })); localStorage.setItem('splashh1', JSON.stringify({ spieler, dabei: spieler.map(p => p.id), spielOpt: { [id]: opt }, opt: { ton: true, vibration: true, gross, wach: true, stimme: true } })); }, [id, NAMEN.slice(0, n), opt, tempo, gross]);
+  await ctx.addInitScript(([id, namen, opt, tempo, gross]) => { localStorage.setItem('splashh-tempo', tempo); localStorage.setItem('splashh-flott', 1); if (localStorage.getItem('splashh1')) return; const spieler = namen.map((name, i) => ({ id: 'p' + (i + 1), name })); localStorage.setItem('splashh1', JSON.stringify({ spieler, dabei: spieler.map(p => p.id), spielOpt: { [id]: opt }, opt: { ton: true, vibration: true, gross, wach: true, stimme: true } })); }, [id, NAMEN.slice(0, n), opt, tempo, gross]);
   try {
     await page.goto(process.env.URL ?? 'http://localhost:4173/'); await page.evaluate(() => document.fonts.ready);
     await bot.tip('spiel-' + id); await bot.t('los').waitFor(); await bot.tip('los'); await page.locator('.spiel').waitFor(); await fn(bot);

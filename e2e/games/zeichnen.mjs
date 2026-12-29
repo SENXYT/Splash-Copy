@@ -20,7 +20,7 @@ const lauf = async b => {
     await b.reihum(1, async wer => { if (wer.toLowerCase() !== namen[s.zeichner].toLowerCase()) b.fehler.push('falsche Person zeichnet ' + wer); if (r === 1) await b.bild('begriffe'); await b.tip('begriff-' + (r % 3)); });
     const wort = s.karten[r % 3].w, d = s.karten[r % 3].d;
     await b.t('blatt').waitFor();
-    const sicht = async () => (await b.p.locator('.spiel').innerText()).toLowerCase().includes(wort.toLowerCase());
+    const sicht = async () => (await b.p.locator('.spiel').innerText()).toLowerCase().replaceAll('ß', 'ss').includes(wort.toLowerCase().replaceAll('ß', 'ss'));
     if (await sicht()) b.fehler.push('Begriff steht auf dem Zeichenschirm');
     if (r === 1) await b.bild('leer');
     await haus(b);

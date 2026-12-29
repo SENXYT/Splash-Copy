@@ -1,7 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { G, Player } from '../core/types';
-import { rangliste, S, tempo, useHalt, type Uhr } from '../core/sitzung';
+import { rangliste, S, useHalt, type Uhr } from '../core/sitzung';
 import { sfx, vibrieren } from '../core/ton';
 import { metaVon } from '../games/meta';
 import { ART } from './art';
@@ -10,9 +10,10 @@ export const cx = (...a: (string | false | null | undefined)[]) => a.filter(Bool
 
 /* ---------- Grundbausteine ---------- */
 /* Doppeltipp-Schutz: Nach einem Schirmwechsel liegt oft ein anderer Knopf unter dem Finger. Ein ANDERER Knopf zählt deshalb erst nach kurzer Zeit. */
+const flott = () => { try { return !!localStorage.getItem('splashh-flott'); } catch { return false; } }; // nur für Roboter-Tests
 let letzter = { text: '', am: 0 };
 export function doppelt(e: { currentTarget: any }) {
-  const text = (e.currentTarget as HTMLElement)?.textContent ?? '', jetzt = Date.now(), zu = tempo() === 1 && text !== letzter.text && jetzt - letzter.am < 380;
+  const text = (e.currentTarget as HTMLElement)?.textContent ?? '', jetzt = Date.now(), zu = !flott() && text !== letzter.text && jetzt - letzter.am < 380;
   if (!zu) letzter = { text, am: jetzt }; return zu;
 }
 export function Btn({ children, onClick, art = 'haupt', disabled, t, label, klasse }: { children: ComponentChildren; onClick: () => void; art?: 'haupt' | 'neben' | 'still'; disabled?: boolean; t?: string; label?: string; klasse?: string }) {
