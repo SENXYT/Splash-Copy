@@ -36,7 +36,7 @@ export function Spiel() {
   const g = useMemo(() => mod && makeG(mod), [mod]);
   if (!s || !mod || !g || s.state == null) return null;
   const m = metaVon(s.gameId), V = mod.View;
-  return <div class="spiel" data-game={s.gameId} data-runde={s.runde} data-phase={s.phase} style={{ '--c': m.c, '--ci': m.i, '--cr': m.r, height: '100%' } as any}><Netz>
+  return <div class="spiel" data-game={s.gameId} data-runde={s.runde} data-phase={s.phase} style={{ '--c': m.c, '--ci': m.i, '--cr': m.r, ...(m.c === '#17110f' ? { '--hb': '#ff4b2b', '--hi': '#17110f' } : {}), height: '100%' } as any}><Netz>
     {s.phase === 'ende' ? <Ende m={mod} /> : <div class="feld-innen" style={{ height: '100%' }} inert={menue}><V key={s.runde + ':' + s.am} g={g} /></div>}
     {s.phase === 'spiel' && !menue && <button type="button" class="zu" aria-label="Pause" data-t="pause" onClick={() => { anhalten(true); setMenue(true); }}><svg viewBox="0 0 24 24"><path fill="currentColor" d="M5 3h5v18H5zM14 3h5v18h-5z" /></svg></button>}
     {menue && <div class="decke" data-t="menue">{regeln ? <><Regelblatt m={mod} titel={m.titel} /><Btn onClick={() => setRegeln(false)}>Zurück</Btn></> : <><Fit max={120}>Pause</Fit><Btn t="weiterspielen" onClick={() => { audio(); anhalten(false); setMenue(false); }}>Weiterspielen</Btn><Btn art="neben" onClick={() => setRegeln(true)}>Kurzregeln</Btn><Btn art="still" t="spaeter" onClick={() => { verlassen(); zurStart(); }}>Später weiterspielen</Btn>{mod.punkte !== false && <Btn art="still" t="abrechnen" onClick={() => { anhalten(false); setMenue(false); g.ende(); }}>Jetzt abrechnen</Btn>}<Btn art="still" t="beenden" onClick={() => { beenden(); zurStart(); }}>Spiel verwerfen</Btn></>}</div>}

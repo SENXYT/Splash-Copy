@@ -31,7 +31,7 @@ h1,h2,h3,p{margin:0}
 .fuss{flex:none;display:flex;flex-wrap:wrap;gap:.6rem;padding:.6rem calc(1rem + var(--sr)) calc(1rem + var(--sb)) calc(1rem + var(--sl));width:100%;max-width:1000px;margin-inline:auto}
 .ton-farbe{background:var(--c);color:var(--ci)}.ton-papier{background:var(--p);color:var(--k)}
 .ton-farbe::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,var(--cr) 34%,#0000 38%) 0 0/12px 12px;-webkit-mask:linear-gradient(200deg,#0000 30%,#000 130%);mask:linear-gradient(200deg,#0000 30%,#000 130%)}
-.ton-farbe .btn.haupt{background:var(--k);color:var(--p)}.ton-farbe .btn.haupt[disabled]{opacity:.45}.ton-farbe .btn.neben{background:var(--p);color:var(--k)}
+.ton-farbe .btn.haupt{background:var(--hb,var(--k));color:var(--hi,var(--p))}.ton-farbe .btn.haupt[disabled]{opacity:.45}.ton-farbe .btn.neben{background:var(--p);color:var(--k)}
 /* Geheimkarte */
 .wand{position:relative;flex:1;min-height:17rem;width:100%;display:block;text-align:left;touch-action:none;overflow:visible}
 .unter{position:absolute;inset:0;background:var(--c);color:var(--ci);padding:1.2rem;display:flex;flex-direction:column;justify-content:flex-end;gap:.6rem;overflow:hidden}
@@ -49,7 +49,7 @@ h1,h2,h3,p{margin:0}
 .namen .h{font-size:clamp(1.9rem,9.5vw,3.6rem);font-stretch:var(--w);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.namen small{font-weight:700;font-size:1rem;flex:none}
 .namen button[aria-pressed=true],.namen button:active{background:var(--gelb);color:var(--k)}.namen button[disabled]{opacity:.35}
 .ton-farbe .namen button[aria-pressed=true]{background:var(--k);color:var(--p)}
-.namen.viele{grid-template-columns:repeat(auto-fill,minmax(min(46%,11rem),1fr))}.namen.viele .h{font-size:clamp(1.15rem,5.2vw,1.9rem);font-stretch:min(var(--w),75%)}.namen.viele button{min-height:3.2rem;border-right:3px solid currentColor}
+.namen.viele{grid-template-columns:repeat(auto-fill,minmax(min(46%,11rem),1fr))}.namen.viele .h{font-size:clamp(1.15rem,5.2vw,1.9rem);font-stretch:78%}.namen.viele button{min-height:3.2rem;border-right:3px solid currentColor}
 /* Zahlenfeld, Text */
 .zahlenfeld{display:flex;flex-direction:column;gap:.6rem;width:100%;max-width:26rem;margin-inline:auto}.zahlenfeld output{font-size:4rem;text-align:right;border-bottom:5px solid currentColor;min-height:4rem;overflow:hidden}.zahlenfeld output small{font-size:1.8rem}
 .tasten{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}.tasten button{min-height:3.3rem;background:var(--p);color:var(--k);font:400 2.3rem/1 'Jersey 10';display:grid;place-items:center}.tasten button:active{background:var(--gelb)}.zahlenfeld .btn{flex:none}

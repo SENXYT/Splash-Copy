@@ -99,7 +99,7 @@ export function Reihum<V = any>({ g, k, players, zeigen, fragen, onFertig, art, 
 /* ---------- Auswahl und Eingabe ---------- */
 /** Namen als Plakatzeilen, tippt sich mit 3 wie mit 20 Leuten. gewaehlt = hervorgehoben */
 export function Namen({ players, onPick, gewaehlt = [], aus = [], zusatz }: { players: Player[]; onPick: (id: string) => void; gewaehlt?: string[]; aus?: string[]; zusatz?: (id: string) => ComponentChildren }) {
-  return <div class={cx('namen', players.length > 8 && 'viele')}>{players.map((p, i) => <button type="button" key={p.id} data-t="name" data-id={p.id} aria-pressed={gewaehlt.includes(p.id)} disabled={aus.includes(p.id)} style={{ '--w': [62, 50, 110, 75, 58, 90][i % 6] + '%' } as any} onClick={() => { sfx('klick'); onPick(p.id); }}><span class="h">{p.name}</span>{zusatz && <small>{zusatz(p.id)}</small>}</button>)}</div>;
+  return <div class={cx('namen', players.length > 8 && 'viele')}>{players.map((p, i) => <button type="button" key={p.id} data-t="name" data-id={p.id} aria-pressed={gewaehlt.includes(p.id)} disabled={aus.includes(p.id)} style={{ '--w': [80, 68, 110, 75, 95, 70][i % 6] + '%' } as any} onClick={() => { sfx('klick'); onPick(p.id); }}><span class="h">{p.name}</span>{zusatz && <small>{zusatz(p.id)}</small>}</button>)}</div>;
 }
 /** Zahl eingeben mit eigenem Tastenfeld (keine Systemtastatur) */
 export function Zahlenfeld({ onOk, einheit, max = 12, okText = 'Fertig' }: { onOk: (n: number) => void; einheit?: string; max?: number; okText?: string }) {
