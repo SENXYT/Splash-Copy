@@ -1,0 +1,13 @@
+.g-wortblitz .leib{text-align:center}.g-wortblitz .leib>*{flex:none}.g-wortblitz .etikett{align-self:center}
+.screen .btn.g-wortblitz-riese{min-height:min(22vh,11rem);font-size:clamp(2.4rem,13vw,4.5rem);font-stretch:62%}
+/* Auflösung: Ein Blitz schlägt durch die Buchstaben, sie fliegen auseinander und bleiben schief stehen */
+.g-wortblitz-schlag{position:relative;margin-inline:-1rem;padding:1.2rem 0 .4rem;background:#17110f;color:#f4e9d2;overflow:hidden}
+.g-wortblitz-schlag.gut{background:#f4e9d2;color:#17110f}
+.g-wortblitz-wort{position:relative;display:flex;gap:.05em;justify-content:center;font-size:min(17vw,5.5rem);font-stretch:62%;white-space:nowrap;padding-block:.15em}
+.g-wortblitz-wort span{display:inline-block;transform:rotate(var(--r)) translateY(calc(var(--r) * 0));animation:g-wortblitz-getroffen .4s both cubic-bezier(.2,1.6,.4,1)}
+.g-wortblitz-schlag svg{position:absolute;left:50%;top:0;height:100%;width:auto;margin-left:-2.6rem;transform:rotate(14deg);animation:g-wortblitz-blitz .6s .05s both steps(6);pointer-events:none}
+.g-wortblitz-schlag p{position:relative}.g-wortblitz-schlag:not(.gut) .g-wortblitz-wort,.g-wortblitz-schlag:not(.gut) p{text-shadow:3px 3px 0 #17110f,-2px -2px 0 #17110f,2px -2px 0 #17110f,-2px 2px 0 #17110f}.g-wortblitz-schlag.gut p{text-shadow:2px 2px 0 #f4e9d2,-2px -2px 0 #f4e9d2,2px -2px 0 #f4e9d2,-2px 2px 0 #f4e9d2}
+.g-wortblitz .punkte{text-align:left}
+@keyframes g-wortblitz-getroffen{0%{transform:none}45%{transform:translateY(-.3em) rotate(calc(var(--r) * 3)) scale(1.25)}100%{transform:rotate(var(--r))}}
+@keyframes g-wortblitz-blitz{0%{transform:translateY(-110%) rotate(14deg);opacity:1}35%{transform:rotate(14deg);opacity:1}50%{opacity:0}65%{opacity:1}100%{transform:rotate(14deg);opacity:1}}
+@media(orientation:landscape) and (max-height:540px){.screen .btn.g-wortblitz-riese{min-height:45vh;font-size:2.6rem}.g-wortblitz-schlag{padding:.2rem 0}.g-wortblitz-wort{font-size:3rem}.g-wortblitz .uhr{font-size:24vh}.g-wortblitz .leib{gap:.3rem}}

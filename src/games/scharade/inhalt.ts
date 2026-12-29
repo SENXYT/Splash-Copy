@@ -1,0 +1,24 @@
+import type { Paket } from '../../core/types';
+/** Ein Begriff zum Erklären, Vorspielen oder Erraten */
+export interface Begriff { w: string; d: 1 | 2 | 3 }
+/** "Begriff:d", mit Kommas getrennt */
+const L = (s: string): Begriff[] => s.trim().split(/,\s*/).map(z => { const [w, d] = z.split(':'); return { w: w.trim(), d: Number(d || 2) as 1 | 2 | 3 }; });
+export const pakete: Paket<Begriff>[] = [
+  { id: 'tiere', name: 'Tiere', items: L(`Elefant:1, Giraffe:1, Pinguin:1, Känguru:1, Affe:1, Frosch:1, Schlange:1, Huhn:1, Katze:1, Hund:1, Pferd:1, Löwe:1, Krokodil:1, Schmetterling:1, Ente:1, Hase:1,
+Faultier, Flamingo, Eichhörnchen:1, Igel, Maulwurf, Pfau, Krake, Krebs, Eule, Specht, Biber, Kamel, Gorilla:1, Fledermaus, Schildkröte:1, Robbe, Hai:1, Delfin:1, Storch, Waschbär, Chamäleon:3, Stinktier, Erdmännchen:3, Seepferdchen:3, Glühwürmchen:3`) },
+  { id: 'berufe', name: 'Berufe', items: L(`Bäckerin:1, Feuerwehrmann:1, Polizistin:1, Zahnarzt:1, Friseurin:1, Koch:1, Lehrerin:1, Pilot:1, Briefträger:1, Maler:1, Gärtnerin:1, Kellner:1, Busfahrerin:1, Ärztin:1, Landwirt:1,
+Schornsteinfeger, Dirigentin, Fliesenleger:3, Zauberkünstler, Astronautin:1, Taucher, Fotografin, Müllwerker, Tierpflegerin, Schneider, Metzgerin, Bademeister, Fensterputzer, Reporterin, Richter, Imkerin:3, Uhrmacher:3, Bibliothekarin, Lokführer, Hebamme:3, Förster, Glasbläserin:3, Schiedsrichter`) },
+  { id: 'taetig', name: 'Tätigkeiten', items: L(`Zähne putzen:1, Staubsaugen:1, Schwimmen:1, Radfahren:1, Angeln:1, Kochen:1, Schlafen:1, Tanzen:1, Niesen:1, Klettern:1, Bügeln, Fensterputzen, Rasen mähen, Schneeballschlacht:1, Seilspringen:1, Stricken, Kegeln, Rudern, Skifahren:1, Surfen,
+Geschenke auspacken, Zelt aufbauen, Reifen wechseln:3, Kuchen backen, Haare föhnen:1, Gitarre spielen:1, Koffer packen, Holz hacken, Blumen gießen:1, Eislaufen, Einparken, Selfie machen:1, Mücken jagen, Schuhe binden:1, Jonglieren, Drachen steigen lassen, Sandburg bauen, Möbel aufbauen:3, Seifenblasen pusten, Pfannkuchen wenden, Tauziehen, Purzelbaum schlagen`) },
+  { id: 'dinge', name: 'Gegenstände', items: L(`Regenschirm:1, Zahnbürste:1, Schere:1, Leiter:1, Hammer:1, Toaster, Wecker:1, Brille:1, Kerze:1, Schlüssel:1, Staubwedel:3, Gießkanne, Fernglas, Lupe, Kompass:3, Sanduhr, Hängematte, Schaukelstuhl, Trampolin:1, Trommel,
+Luftballon:1, Rucksack:1, Besen:1, Spiegel:1, Teekanne, Nussknacker, Büroklammer:3, Wäscheklammer:3, Thermometer, Mausefalle, Bumerang, Jo-Jo, Akkordeon, Megafon, Schubkarre, Wärmflasche, Nähmaschine, Fahrradpumpe, Korkenzieher:3, Kaugummiautomat:3, Schneebesen, Liegestuhl`) },
+  { id: 'maerchen', name: 'Märchen und Sagen', items: L(`Rotkäppchen:1, Schneewittchen:1, Aschenputtel:1, Dornröschen:1, Rapunzel:1, Froschkönig:1, Hänsel und Gretel:1, Rumpelstilzchen, Frau Holle, Der gestiefelte Kater, Die Bremer Stadtmusikanten, Das tapfere Schneiderlein, Sterntaler:3, Schneeweißchen und Rosenrot:3, König Drosselbart:3,
+Drache:1, Einhorn:1, Meerjungfrau:1, Hexe:1, Riese:1, Zwerg:1, Vampir:1, Werwolf, Yeti, Phönix:3, Kobold, Flaschengeist, Zentaur:3, Zyklop:3, Robin Hood, Siegfried der Drachentöter:3, Der Rattenfänger von Hameln, Baron Münchhausen:3, Till Eulenspiegel:3, König Artus`) },
+  { id: 'orte', name: 'Orte', items: L(`Schwimmbad:1, Zoo:1, Zirkus:1, Bahnhof:1, Flughafen:1, Bauernhof:1, Krankenhaus:1, Bibliothek, Supermarkt:1, Friseursalon, Leuchtturm, Wüste:1, Dschungel:1, Nordpol, Vulkan,
+Burg:1, Höhle, Baumhaus, Iglu:1, U-Boot, Raumstation, Kino:1, Museum, Jahrmarkt, Sauna, Waschsalon:3, Tropfsteinhöhle:3, Campingplatz, Turnhalle, Tankstelle, Spielplatz:1, Berghütte, Geisterbahn:3`) },
+  { id: 'historie', name: 'Historische Personen', items: L(`Kleopatra:1, Julius Cäsar, Napoleon:1, Mozart:1, Goethe, Schiller:3, Beethoven, Johann Sebastian Bach:3, Leonardo da Vinci, Michelangelo:3, Christoph Kolumbus, Galileo Galilei:3, Isaac Newton, William Shakespeare, Martin Luther,
+Johannes Gutenberg:3, Karl der Große:3, Marco Polo, Charles Darwin, Sokrates:3, Archimedes:3, Jeanne d’Arc:3, Ludwig XIV.:3, Friedrich der Große:3, Maria Theresia:3, Abraham Lincoln, Alexander der Große, Nikolaus Kopernikus:3, Nofretete:3, Kaiserin Sisi, Dschingis Khan`) },
+  { id: 'weihnachten', name: 'Weihnachten', saison: 'weihnachten', items: L(`Weihnachtsmann:1, Rentier:1, Lebkuchenhaus, Adventskranz, Schneemann:1, Plätzchen ausstechen, Wunschzettel schreiben, Tannenbaum schmücken:1, Krippenspiel, Schlitten fahren:1`) },
+  { id: 'karneval', name: 'Karneval', saison: 'karneval', items: L(`Konfetti werfen:1, Kamelle fangen:3, Luftschlange:1, Clown:1, Pirat:1, Polonaise, Büttenrede:3, Faschingsumzug, Krapfen:1, Schminken`) },
+  { id: 'sommer', name: 'Sommer', saison: 'sommer', items: L(`Sonnencreme, Eisdiele:1, Schnorcheln, Sonnenbrand, Wasserbombe, Grillfest, Strandkorb, Luftmatratze aufpusten, Federball:1, Sprung vom Beckenrand:1`) },
+];

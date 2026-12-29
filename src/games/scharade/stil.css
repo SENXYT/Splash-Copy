@@ -1,0 +1,31 @@
+.g-scharade .leib>*{flex:none}.g-scharade-wer{text-align:center}.g-scharade-erlauben{flex:none;align-self:center;padding-inline:1.5rem}.g-scharade-sensor{font-weight:700}
+.g-scharade-zahl{display:block;text-align:center;font-size:min(70vw,55vh);animation:g-scharade-zahl .3s both}.g-scharade .g-scharade-zahl+p{text-align:center}
+@keyframes g-scharade-zahl{from{transform:scale(1.7);opacity:0}}
+.g-scharade-teams{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.g-scharade-teams>div{padding:.6rem;background:#17110f;color:#f4e9d2}.g-scharade-teams>.t1{background:#ffd21f;color:#17110f}.g-scharade-teams>.t0{background:#ff4b2b;color:#17110f}.g-scharade-teams ul{list-style:none;margin:.4rem 0 0;padding:0;font-weight:700}.g-scharade-teams li{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Spielfeld: zwei halbe Schirme als Tasten, das Wort liegt darüber */
+.screen.g-scharade-feld{display:flex;flex-direction:row;background:var(--c);color:#17110f}
+.g-scharade-feld>button{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;text-align:center}
+.g-scharade-feld>button span{display:block;font-size:clamp(1.8rem,9vw,3rem);font-stretch:70%;padding:1rem .3rem calc(1rem + var(--sb))}
+.g-scharade-links span{background:#f4e9d2}.g-scharade-rechts span{background:#17110f;color:#f4e9d2}
+.g-scharade-feld>button:active{background:#ffd21f}
+.g-scharade-mitte{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;padding:calc(var(--st) + .8rem) calc(.8rem + var(--sr)) calc(5.6rem + var(--sb)) calc(.8rem + var(--sl))}
+.g-scharade-oben{display:flex;align-items:center;gap:.8rem;padding-right:3.4rem;min-height:3rem;flex:none}.g-scharade-oben .uhr{color:inherit}
+.g-scharade-box{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.g-scharade-box .h{display:block;max-width:100%;text-align:center;font-stretch:62%;line-height:.95;padding-block:.08em;overflow-wrap:normal;word-break:keep-all;hyphens:manual}
+.g-scharade-hinweis{display:none;text-align:center;font-weight:700;flex:none}
+@media(orientation:portrait){.g-scharade-hinweis{display:block}}
+.g-scharade-blitz{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;font-size:18vw;font-stretch:62%;background:#17110f;color:#f4e9d2;animation:g-scharade-blitz .5s both}
+.g-scharade-blitz.ok{background:#1f6b4f}
+@keyframes g-scharade-blitz{0%,40%{opacity:1}100%{opacity:0;transform:translateY(-12%)}}
+.g-scharade-liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));column-gap:1.2rem}
+.g-scharade-liste button{width:100%;min-height:3.2rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem;border-bottom:3px solid #17110f;text-align:left;font-weight:700;font-size:1.25rem}
+.g-scharade-liste button b{flex:none;font-size:.95rem;padding:.2rem .5rem;border:3px solid #17110f}
+.g-scharade-liste button[aria-pressed=true] b{background:#17110f;color:#f4e9d2}
+.g-scharade-liste button[aria-pressed=false] span{text-decoration:line-through;opacity:.6}
+/* Auflösung: Kartenstapel fällt */
+.g-scharade-stapel{position:relative;height:min(36vh,17rem);overflow:hidden;margin-inline:-1rem}
+.g-scharade-stapel span{position:absolute;left:12%;right:12%;bottom:calc(2rem + var(--y));background:#f4e9d2;color:#17110f;border:4px solid #17110f;padding:1rem .6rem;text-align:center;font-size:clamp(1.4rem,7vw,2.4rem);font-stretch:62%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:rotate(var(--r));animation:g-scharade-fall .42s both cubic-bezier(.4,0,.6,1.35)}
+.g-scharade-stapel span.leer{background:#17110f;color:#f4e9d2;bottom:30%}
+@keyframes g-scharade-fall{from{transform:translateY(-130vh) rotate(calc(var(--r) * 5))}to{transform:rotate(var(--r))}}
+.g-scharade-summe{display:flex;align-items:center;gap:1rem}.g-scharade-summe b{font-size:6rem}
+@media(orientation:landscape) and (max-height:540px){.screen.g-scharade-feld{display:flex}.g-scharade-feld>button span{font-size:2rem;padding-block:.6rem}.g-scharade-mitte{padding-bottom:4rem}.g-scharade-zahl{font-size:48vh}.g-scharade-stapel{height:46vh}.g-scharade-summe b{font-size:4rem}}

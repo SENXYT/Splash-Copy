@@ -1,0 +1,22 @@
+.g-bombe-kopf{text-align:center;flex:none}.g-bombe .leib>.fitw{flex:none}
+.g-bombe-kugel{display:block;width:min(60%,18rem,32vh);aspect-ratio:1;margin:0 auto;flex:none;overflow:visible;color:#17110f}
+.g-bombe-kugel.wackelt{animation:g-bombe-wackeln .5s steps(2) infinite}
+.g-bombe-funke{transform-origin:170px 34px;animation:g-bombe-funke .24s steps(2) infinite alternate}
+@keyframes g-bombe-wackeln{50%{transform:rotate(-5deg)}}
+@keyframes g-bombe-funke{to{transform:rotate(40deg) scale(.65)}}
+.g-bombe-heiss .leib{text-align:center;gap:.4rem}.g-bombe-heiss .g-bombe-kugel{width:min(42%,13rem,20vh)}.g-bombe-heiss .leib>*{flex:none}
+.screen .btn.g-bombe-riese{min-height:min(24vh,13rem);font-size:clamp(3rem,18vw,6rem);font-stretch:62%}
+.g-bombe-leben{list-style:none;margin:0;padding:0;display:grid;gap:0;flex:none}.g-bombe-leben.viele{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1rem}
+.g-bombe-leben li{display:flex;justify-content:space-between;align-items:center;gap:.4rem;border-bottom:2px solid #17110f55;min-height:1.9rem;font-weight:700}
+.g-bombe-leben li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.g-bombe-leben li.raus span{text-decoration:line-through;opacity:.55}
+.g-bombe-leben b{display:flex;gap:3px;flex:none}.g-bombe-leben i{width:.8rem;height:.8rem;border:2px solid #17110f}.g-bombe-leben i.an{background:#17110f}
+/* Auflösung: Rasterstern kracht auf, der Name fliegt aus der Mitte */
+.g-bombe-plakat{position:relative;flex:none;height:min(46vh,24rem);margin-inline:-1rem;display:grid;place-items:center;overflow:hidden}
+.g-bombe-stern{position:absolute;width:min(130%,34rem);aspect-ratio:1;animation:g-bombe-stern .55s both cubic-bezier(.15,1.5,.4,1)}
+.g-bombe-name{position:relative;z-index:3;width:84%;background:#17110f;color:#f4e9d2;padding:.5rem .8rem;text-align:center;transform:rotate(-4deg);animation:g-bombe-name .4s .3s both cubic-bezier(.2,1.4,.4,1)}
+@keyframes g-bombe-stern{from{transform:scale(.05) rotate(-60deg)}}
+@keyframes g-bombe-name{from{transform:scale(0) rotate(14deg)}to{transform:rotate(-4deg)}}
+.g-bombe-bilanz{display:flex;align-items:center;gap:.9rem;flex:none}.g-bombe-bilanz p{flex:1}
+.g-bombe-striche{display:flex;flex-wrap:wrap;gap:.3rem;flex:none;max-width:45%}.g-bombe-striche svg{width:3.4rem;height:2.7rem;fill:none;stroke:#17110f;stroke-width:5}
+@media(orientation:landscape) and (max-height:540px){.g-bombe-kugel{width:min(9rem,28vh)}.g-bombe-plakat{height:52vh}.g-bombe-stern{width:min(70vh,20rem)}.screen .btn.g-bombe-riese{min-height:55vh;font-size:3.4rem}
+  .g-bombe .g-bombe-kopf .fitw{margin:0}.g-bombe-heiss .leib{gap:.2rem}.g-bombe-heiss:has([data-t=halter]) .g-bombe-kugel{display:none}.g-bombe-name{max-width:24rem}}
