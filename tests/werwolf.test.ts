@@ -55,7 +55,7 @@ describe('Ablauf der Nacht', () => {
     expect(L.nachtFolge(dorf(['wolf', 'dorf', 'dorf', 'dorf']))).toEqual(['einschlafen', 'werwoelfe']);
   });
   it('ruft tote Rollen genauso auf wie lebende, nur ohne Handlung', () => {
-    const spur = (s: WS) => { const l: string[] = []; for (let i = 0; i < 60 && s.phase === 'nacht'; i++) { const x = L.schrittVon(s); l.push(`${x}-${s.teil}`); if (s.teil === 'tun') { expect(s.warte).toBeGreaterThanOrEqual(6); expect(s.warte).toBeLessThanOrEqual(14); } s = L.weiterTeil(s, Math.random); } return l; };
+    const spur = (s: WS) => { const l: string[] = []; for (let i = 0; i < 60 && s.phase === 'nacht'; i++) { const x = L.schrittVon(s); l.push(`${x}-${s.teil}`); if (s.teil === 'tun') { expect(s.warte).toBeGreaterThanOrEqual(6); expect(s.warte).toBeLessThanOrEqual(26); } s = L.weiterTeil(s, Math.random); } return l; };
     const leb = dorf(R, { nr: 2 }), t = dorf(R, { nr: 2, tot: ['p3', 'p4', 'p6'] });
     expect(spur(t)).toEqual(spur(leb));
     for (const x of ['seherin', 'hexe', 'beschuetzer'] as const) { expect(zu(leb, x).fertig).toBe(false); expect(zu(t, x).fertig).toBe(true); }

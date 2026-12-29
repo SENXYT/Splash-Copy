@@ -53,7 +53,7 @@ function Platz({ p, nr, anzahl, offen, setOffen }: { p: Player; nr: number; anza
       <Umbenennen alt={p.name} max={14} platz="Neuer Name" knopf="Umbenennen" t="umbenennen"
         pruefen={s => db.spieler.some(x => x.id !== p.id && gleich(x.name, s)) ? `${s} gibt es schon.` : ''}
         onOk={s => { save(d => { d.spieler = d.spieler.map(x => x.id === p.id ? { ...x, name: s } : x); }); setOffen(''); }} />
-      <Sicher t="spieler-weg" frage={`${p.name} ganz löschen? Alte Ergebnisse behalten den Namen.`} onJa={() => { save(d => loeschen(d, p.id)); setOffen(''); }}>Löschen</Sicher>
+      <Sicher t="spieler-weg" frage={`${p.name} ganz löschen? Tipps im Tippspiel gehen verloren, alte Ergebnisse behalten den Namen.`} onJa={() => { save(d => loeschen(d, p.id)); setOffen(''); }}>Löschen</Sicher>
     </div>}
   </li>;
 }

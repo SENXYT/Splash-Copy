@@ -1,7 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { G, Player } from '../core/types';
-import { rangliste, S, type Uhr } from '../core/sitzung';
+import { rangliste, S, tempo, useHalt, type Uhr } from '../core/sitzung';
 import { sfx, vibrieren } from '../core/ton';
 import { metaVon } from '../games/meta';
 import { ART } from './art';
@@ -9,8 +9,14 @@ import { ART } from './art';
 export const cx = (...a: (string | false | null | undefined)[]) => a.filter(Boolean).join(' ');
 
 /* ---------- Grundbausteine ---------- */
+/* Doppeltipp-Schutz: Nach einem Schirmwechsel liegt oft ein anderer Knopf unter dem Finger. Ein ANDERER Knopf zählt deshalb erst nach kurzer Zeit. */
+let letzter = { text: '', am: 0 };
+export function doppelt(e: { currentTarget: any }) {
+  const text = (e.currentTarget as HTMLElement)?.textContent ?? '', jetzt = Date.now(), zu = tempo() === 1 && text !== letzter.text && jetzt - letzter.am < 380;
+  if (!zu) letzter = { text, am: jetzt }; return zu;
+}
 export function Btn({ children, onClick, art = 'haupt', disabled, t, label, klasse }: { children: ComponentChildren; onClick: () => void; art?: 'haupt' | 'neben' | 'still'; disabled?: boolean; t?: string; label?: string; klasse?: string }) {
-  return <button type="button" class={cx('btn', art, klasse)} disabled={disabled} data-t={t} aria-label={label} onClick={() => { sfx('klick'); onClick(); }}>{children}</button>;
+  return <button type="button" class={cx('btn', art, klasse)} disabled={disabled} data-t={t} aria-label={label} onClick={e => { if (doppelt(e)) return; sfx('klick'); onClick(); }}>{children}</button>;
 }
 /**
  * Plakatzeile: füllt die Breite immer ganz aus, indem Schriftgröße UND Schriftbreite angepasst werden.
@@ -61,7 +67,7 @@ export function Geheim({ name, art, children, onGesehen }: { name: string; art?:
   const [auf, setAuf] = useState(false); const war = useRef(false), auflage = useRef(0);
   const an = (e: Event) => { e.preventDefault(); if (auf) return; setAuf(true); auflage.current = Date.now(); sfx('aufdecken'); vibrieren(20); };
   const ab = () => { if (!auf) return; setAuf(false); if (!war.current && Date.now() - auflage.current > 90) { war.current = true; onGesehen?.(); } };
-  useEffect(() => {
+  useLayoutEffect(() => { // vor dem Zeichnen, sonst geht das Loslassen bei kurzem Tippen verloren und die Karte bliebe offen
     if (!auf) return; const v = () => document.hidden && ab();
     addEventListener('pointerup', ab); addEventListener('pointercancel', ab); addEventListener('blur', ab); document.addEventListener('visibilitychange', v);
     return () => { removeEventListener('pointerup', ab); removeEventListener('pointercancel', ab); removeEventListener('blur', ab); document.removeEventListener('visibilitychange', v); };
@@ -83,7 +89,8 @@ export function Reihum<V = any>({ g, k, players, zeigen, fragen, onFertig, art, 
   zeigen?: (p: Player) => ComponentChildren; fragen?: (p: Player, fertig: (v: V) => void) => ComponentChildren; onFertig: (werte: Record<string, V>) => void;
 }) {
   const l = players ?? g.players, i = Math.min(g.ui(k, 0), l.length - 1), p = l[i]; const [ok, setOk] = useState(false);
-  useEffect(() => setOk(false), [i, k]);
+  const halt = useHalt(); useEffect(() => setOk(false), [i, k]);
+  useLayoutEffect(() => { if (halt && fragen) setOk(false); }, [halt]); // nach Pause oder App-Wechsel erst wieder "Ich bin's"
   const kopf = <>{titel ? titel + ' · ' : ''}{i + 1} von {l.length}</>;
   const next = (v?: V) => {
     setOk(false); let w = g.ui<Record<string, V>>(k + ':w', {}); if (v !== undefined) { w = { ...w, [p.id]: v }; g.setUi(k + ':w', w); }

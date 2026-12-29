@@ -73,8 +73,8 @@ export function kannHandeln(s: WS, x: Schritt): boolean {
 
 /* ---------- Nacht ---------- */
 export const nachtBeginn = (s: WS): WS => ({ ...s, phase: 'nacht', nr: s.nr + 1, schritt: 0, teil: 'auf', warte: 0, fertig: false, schutzAlt: s.schutz, schutz: null, opfer: null, gesehen: null, geheilt: false, vergiftet: null, neu: [], stich: null, stimmen: null });
-/** Mindestdauer 6 bis 14 Sekunden, für tote und lebende Rollen aus derselben Verteilung */
-export const wartezeit = (z: Zufall) => Math.round((6 + z() * 8) * 10) / 10;
+/** Mindestdauer meist 6 bis 14, manchmal bis 26 Sekunden, für tote und lebende Rollen aus derselben Verteilung. Langes Überlegen verrät so nicht, dass jemand lebt. */
+export const wartezeit = (z: Zufall): number => { const x = z(); return Math.round((x < .7 ? 6 + x / .7 * 8 : 14 + (x - .7) / .3 * 12) * 10) / 10; };
 /** Nächster Abschnitt: Aufruf, Handlung, Einschlafen, nächste Rolle, schließlich der Morgen. */
 export function weiterTeil(s: WS, z: Zufall): WS {
   if (s.phase !== 'nacht') return s;

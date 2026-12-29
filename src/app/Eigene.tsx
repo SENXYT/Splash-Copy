@@ -2,6 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import type { FeldDef, GameModule } from '../core/types';
 import { save, uid, useDB } from '../core/store';
 import { ladeSpiel } from '../games';
+import { neuLaden } from './update';
 import { metaVon } from '../games/meta';
 import { Art, Fit } from '../ui/kit';
 import { Seite } from './Seite';
@@ -19,12 +20,14 @@ function saeubern(defs: FeldDef[], roh: Felder) {
   }
   return f;
 }
+/** Gespeicherte Zahlen fürs Formular wieder mit Komma, sonst würde aus 1.234 beim Speichern 1234 */
+const insFormular = (defs: FeldDef[], f: Felder): Felder => Object.fromEntries(Object.entries(f).map(([k, v]) => [k, defs.find(d => d.key === k)?.typ === 'zahl' ? v.replace('.', ',') : v]));
 const kennung = (defs: FeldDef[], f: Felder) => JSON.stringify(saeubern(defs, f)).toLowerCase();
 
 export function Eigene({ id }: { id: string }) {
   const db = useDB(), m = metaVon(id), [mod, setMod] = useState<GameModule | null>(null), [err, setErr] = useState(false);
   const [f, setF] = useState<Felder>({}), [bei, setBei] = useState(''), [fehler, setFehler] = useState(''), [ok, setOk] = useState('');
-  useEffect(() => { ladeSpiel(id).then(setMod, () => setErr(true)); }, [id]);
+  useEffect(() => { ladeSpiel(id).then(setMod, () => { if (!neuLaden()) setErr(true); }); }, [id]);
   const e = mod?.eigene, liste = db.eigene[id] ?? [];
   const zu = () => { setBei(''); setF({}); setFehler(''); };
   const speichern = (ev: Event) => {
@@ -61,7 +64,7 @@ export function Eigene({ id }: { id: string }) {
             return <li key={x.id} data-t="eintrag"><span class="ziff">{i + 1}</span>
               <div><b>{t != null ? e.zeigen(t) : Object.values(x.f).join(' ')}</b>{rest && <small>{rest}</small>}
                 <div class="sp-knoepfe">
-                  <button type="button" class="klein" data-t="eigen-aendern" onClick={() => { setBei(x.id); setF({ ...x.f }); setFehler(''); setOk(''); }}>Ändern</button>
+                  <button type="button" class="klein" data-t="eigen-aendern" onClick={() => { setBei(x.id); setF(insFormular(e.felder, x.f)); setFehler(''); setOk(''); }}>Ändern</button>
                   <Sicher t="eigen-weg" frage="Diesen Eintrag löschen?" onJa={() => { save(d => { d.eigene[id] = (d.eigene[id] ?? []).filter(y => y.id !== x.id); }); if (bei === x.id) zu(); }}>Löschen</Sicher>
                 </div></div></li>;
           })}</ol>

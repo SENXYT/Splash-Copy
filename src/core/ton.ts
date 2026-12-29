@@ -3,7 +3,7 @@ import { db } from './store';
 /* Alle Geräusche werden live erzeugt, es gibt keine fremden Tondateien. */
 let ctx: AudioContext | null = null;
 export function audio() {
-  try { ctx ??= new AudioContext(); if (ctx.state === 'suspended') void ctx.resume(); } catch { ctx = null; }
+  try { ctx ??= new AudioContext(); if (ctx.state !== 'running' && ctx.state !== 'closed') void ctx.resume(); } catch { ctx = null; }
   return ctx;
 }
 function ton(f: number, dauer: number, o: { typ?: OscillatorType; bis?: number; v?: number; ab?: number } = {}) {

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import type { GameModule, SettingDef } from '../core/types';
 import { metaVon } from '../games/meta';
 import { ladeSpiel } from '../games';
+import { neuLaden } from './update';
 import { save, uid, useDB } from '../core/store';
 import { maxWert, werte } from '../core/settings';
 import { allePakete, EIGENE, paketAn } from '../core/inhalte';
@@ -40,7 +41,7 @@ export function Mitspieler() {
 }
 export function Aufbau({ id }: { id: string }) {
   const db = useDB(), m = metaVon(id), [mod, setMod] = useState<GameModule | null>(null), [err, setErr] = useState(false), [frage, setFrage] = useState(false);
-  useEffect(() => { ladeSpiel(id).then(setMod, () => setErr(true)); }, [id]);
+  useEffect(() => { ladeSpiel(id).then(setMod, () => { if (!neuLaden()) setErr(true); }); }, [id]);
   const leute = db.dabei.map(i => db.spieler.find(p => p.id === i)!).filter(Boolean), n = leute.length;
   if (err) return <Seite titel={m.titel}><p>Dieses Spiel lässt sich gerade nicht öffnen. Starte die App neu.</p></Seite>;
   if (!mod) return <Seite titel={m.titel}><p>Lädt</p></Seite>;

@@ -11,7 +11,7 @@ const TIEFEN = ['albern', 'persönlich', 'tief'];
 export const tiefe = (modus: number, runde: number, runden: number) => modus === 1 ? 1 : modus === 2 ? 3 : modus === 3 ? 0 : Math.min(3, 1 + Math.floor((runde - 1) * 3 / Math.max(3, runden)));
 function karte(g: G<S, Frage>) {
   const d = tiefe(g.settings.tiefe, g.runde, g.settings.runden);
-  const [k] = g.draw(1, d ? t => t.d === d : undefined);
+  const [k] = g.draw(1, d ? (t, p) => t.d === d || p === 'eigene' : undefined);
   return { f: k.v.f, a: k.v.a, d: k.v.d, paket: k.paket };
 }
 

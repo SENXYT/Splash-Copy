@@ -13,13 +13,22 @@ android {
     defaultConfig {
         applicationId "de.splashh.app"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 1
+        versionCode((System.currentTimeMillis() / 60000L) as int) // jede APK ist neuer als die davor
         versionName "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
              // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    // Fester Testschlüssel (kein Geheimnis), damit sich neue Test-APKs über alte installieren lassen. Für eine Veröffentlichung braucht es einen eigenen.
+    signingConfigs {
+        debug {
+            storeFile file('test.keystore')
+            storePassword 'android'
+            keyAlias 'splashh'
+            keyPassword 'android'
         }
     }
     buildTypes {

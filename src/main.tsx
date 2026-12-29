@@ -6,6 +6,7 @@ import './ui/theme.css';
 import './app/app.css';
 import { useDB } from './core/store';
 import { useSeite, zurueck } from './app/nav';
+import { dienst, neuLaden } from './app/update';
 import { Start } from './app/Start';
 import { Aufbau } from './app/Aufbau';
 import { Spiel } from './app/Spiel';
@@ -18,6 +19,7 @@ import { Eigene } from './app/Eigene';
 function App() {
   const s = useSeite(), db = useDB();
   useEffect(() => { document.documentElement.classList.toggle('gross', db.opt.gross); }, [db.opt.gross]);
+  useEffect(() => { const f = () => { if (s.s === 'start') neuLaden(); }; f(); addEventListener('splashh-neu', f); return () => removeEventListener('splashh-neu', f); }, [s.s]);
   switch (s.s) {
     case 'aufbau': return <Aufbau key={s.id} id={s.id} />;
     case 'spiel': return <Spiel />;
@@ -31,4 +33,5 @@ function App() {
 }
 if (Capacitor.isNativePlatform()) void Nativ.addListener('backButton', () => { if (!zurueck()) void Nativ.exitApp(); });
 else history.pushState({ n: 1 }, '');
+dienst();
 render(<App />, document.getElementById('app')!);

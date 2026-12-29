@@ -107,7 +107,7 @@ const spiel: GameModule<S, Begriff> = {
     const ids = g.players.map(p => p.id), alt = g.state?.reihe;
     const reihe = alt ?? g.shuffle(ids);
     const karten: Karte<Begriff>[] = [];
-    for (const d of [1, 2, 3]) { const [k] = g.draw(1, t => t.d === d && !karten.some(x => x.v.w === t.w)); if (k) karten.push(k); }
+    for (const d of [1, 2, 3]) { const [k] = g.draw(1, (t, p) => (t.d === d || p === 'eigene') && !karten.some(x => x.v.w === t.w)); if (k) karten.push(k); }
     while (karten.length < 3) { const [k] = g.draw(1, t => !karten.some(x => x.v.w === t.w)); if (!k) break; karten.push(k); }
     return { phase: 'wahl', reihe, zeichner: reihe[(g.runde - 1) % reihe.length], karten: karten.map(k => k.v), wort: '', d: 0, errater: null };
   },

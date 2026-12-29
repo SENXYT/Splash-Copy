@@ -7,7 +7,7 @@ export default defineConfig({
   plugins: [
     preact(),
     VitePWA({
-      registerType: 'autoUpdate',
+      registerType: 'autoUpdate', injectRegister: null,
       manifest: {
         name: 'Splashh', short_name: 'Splashh', description: 'Partyspiele für 3 bis 20 Leute an einem Gerät. Komplett offline.',
         lang: 'de', start_url: './', scope: './', display: 'standalone', background_color: '#17110f', theme_color: '#17110f', categories: ['games'],
@@ -17,7 +17,7 @@ export default defineConfig({
           { src: 'icon-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
-      workbox: { globPatterns: ['**/*.{js,css,html,woff2,png,svg,mp3,webmanifest}'], maximumFileSizeToCacheInBytes: 6_000_000, ignoreURLParametersMatching: [/.*/] },
+      workbox: { clientsClaim: true, skipWaiting: true, globPatterns: ['**/*.{js,css,html,woff2,png,svg,mp3,webmanifest}'], maximumFileSizeToCacheInBytes: 6_000_000, ignoreURLParametersMatching: [/.*/] },
     }),
   ],
   server: { hmr: false, watch: { ignored: ['**/stimme-roh/**', '**/android/**', '**/dist/**'] } },
