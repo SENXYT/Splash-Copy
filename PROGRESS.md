@@ -22,7 +22,7 @@ Partyspiele-App (Deutsch, offline, PWA + Android-APK aus einem Code). Arbeitswei
 - [x] Werwolf-Stimme: 67 Aufnahmen + Nachtklang (`public/stimme`)
 - [x] Offline-PWA, APK lokal (`tools/apk.sh`) und über GitHub Actions
 - [x] Prüfung Kern/Werwolf durch `pruefer`, Funde behoben (`e2e/kern.mjs`)
-- [ ] Prüfung der 26 übrigen Spiele, Funde beheben, letzte APK
+- [x] Prüfung der 26 übrigen Spiele durch `pruefer`, Funde behoben (`tests/pruefung.test.ts`), APK gebaut
 
 ## Nicht hier testbar
 Neigungssensor, Vibration, echte Mehrfinger-Berührung, Klang nach Gehör, Fotoauswahl und App-Update auf einem echten Gerät, iPhone.
