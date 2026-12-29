@@ -1,0 +1,24 @@
+.g-lupe-fenster{width:100%;max-width:min(100%,calc(100dvh - 18rem));aspect-ratio:1;margin-inline:auto;flex:none;border:5px solid var(--p);position:relative;overflow:hidden;background:#17110f}
+.g-lupe-fenster svg{display:block;width:100%;height:100%}
+.g-lupe-zoom{transition:transform .7s cubic-bezier(.5,0,.2,1)}
+.g-lupe-stand{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.8rem;align-items:center;width:100%;max-width:min(100%,calc(100dvh - 18rem));margin-inline:auto;flex:none}
+.g-lupe-wert{display:flex;align-items:baseline;gap:.3rem;font-weight:700}.g-lupe-wert b{font-size:3.6rem;color:var(--gelb);min-width:1.6rem;text-align:right}.g-lupe-wert span{min-width:3.6rem}
+.g-lupe-stufen{display:flex;gap:4px;height:1.2rem}.g-lupe-stufen i{flex:1;border:2px solid var(--p)}.g-lupe-stufen i.an{background:var(--gelb);border-color:var(--gelb)}
+.g-lupe-raten .uhr.klein{min-width:3.4rem}.g-lupe-raten .uhr i{display:none}
+.g-lupe-gesperrt{font-weight:700;text-align:center;flex:none}
+.g-lupe-raten .fuss .btn.g-lupe-buzzer{flex-grow:3;min-height:5.5rem;font-size:2.2rem;border-bottom:9px solid #a3261a}
+.g-lupe-sagen .wand{min-height:15rem}.g-lupe-sagen .unter p{margin:0}
+/* Auflösung: das Lupenglas zieht auf und fliegt aus dem Bild */
+.g-lupe-frei{display:flex;flex-direction:column;gap:.5rem;flex:none}.g-lupe-ende .g-lupe-fenster{max-width:min(100%,calc(100dvh - 22rem));min-width:12rem;border-color:var(--k)}
+.g-lupe-titel{text-align:center;min-width:0;overflow:hidden;padding-inline:.2rem}.g-lupe-titel p{font-weight:700}.g-lupe-titel .fit{animation:g-lupe-name .4s .9s both cubic-bezier(.2,1.4,.4,1)}
+.g-lupe-glas{animation:g-lupe-auf 1.3s .2s both cubic-bezier(.6,0,.8,.5)}
+.g-lupe-wer{margin-top:.5rem}.g-lupe-wer b{font-size:2.4rem;background:var(--k);color:var(--gelb);padding:0 .4rem;display:inline-block}
+@keyframes g-lupe-auf{0%{transform:scale(.75)}35%{transform:scale(1.5)}55%{transform:scale(1.35)}100%{transform:scale(16)}}
+@keyframes g-lupe-name{from{transform:scale(.2);opacity:0}}
+@media(orientation:landscape) and (max-height:540px){
+.g-lupe-raten .leib{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;column-gap:1rem}
+.g-lupe-raten .g-lupe-fenster{grid-row:1/3;width:calc(100dvh - 4.2rem);max-width:52vw}.g-lupe-raten .g-lupe-stand{grid-template-columns:auto auto;justify-content:start;align-self:end;max-width:none;margin:0}.g-lupe-raten .g-lupe-stufen{order:3;grid-column:1/-1}
+.g-lupe-ende .g-lupe-frei{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}.g-lupe-ende .g-lupe-fenster{width:calc(100dvh - 5rem);min-width:0;max-width:40vw}
+.g-lupe-sagen .wand{min-height:10rem}.g-lupe-sagen .gro{font-size:1rem}
+}
+@media(orientation:landscape) and (min-height:541px){.g-lupe-raten .g-lupe-fenster,.g-lupe-raten .g-lupe-stand{max-width:calc(100dvh - 15rem)}}
