@@ -58,7 +58,7 @@ Nenne 7 Obstsorten mit Kern oder Stein.|20|1`) },
 Die Gruppe legt 10 Dinge auf den Tisch. Schau 20 Sekunden hin, dreh dich um und nenne 7 davon.|50|2
 Jemand nennt 7 Zahlen. Wiederhole sie in derselben Reihenfolge.|20|2
 Jemand nennt 5 Zahlen. Wiederhole sie rückwärts.|20|3
-Schau dir 15 Sekunden alle an, schließ die Augen und nenne bei drei Leuten die Farbe des Oberteils.|40|1
+Schau dir 15 Sekunden alle an, schließ die Augen und nenne bei zwei Leuten die Farbe des Oberteils.|40|1
 Die Gruppe macht 6 Gesten vor. Mach sie in derselben Reihenfolge nach.|30|2
 Jemand nennt 8 Wörter. Wiederhole mindestens 6.|30|2
 Schließ die Augen und nenne 6 Gegenstände, die in diesem Raum stehen und grün, rot oder blau sind.|30|2
@@ -68,7 +68,7 @@ Sag den Satz „Fischers Fritz fischt frische Fische“ fünfmal fehlerfrei.|20|
 Merk dir eine Einkaufsliste mit 9 Sachen und sag sie auf.|45|3
 Lege 8 Münzen in ein Muster. Nach 10 Sekunden wird verdeckt, du baust es nach.|60|3
 Jemand klopft einen Rhythmus auf den Tisch. Klopf ihn genau nach.|20|1
-Fünf Leute nennen ein Lieblingsessen. Ordne alle richtig zu.|40|2
+Bis zu fünf Leute nennen ein Lieblingsessen. Ordne alle richtig zu.|40|2
 Die Gruppe versteckt eine Münze unter einer von drei Tassen und mischt. Finde sie zweimal hintereinander.|40|3
 Merk dir 6 Kartenfarben oder Stiftfarben in Reihenfolge und sag sie auf.|30|2
 Nenne nach 30 Sekunden Betrachten 8 Titel aus einem Regal.|60|2
@@ -124,7 +124,7 @@ Zerreiße ein Blatt Papier in genau 16 gleich große Stücke.|40|2
 Finde in einem Buch das Wort „vielleicht“.|60|2
 Lege alle Schuhe im Flur paarweise nebeneinander.|45|1
 Reime 6 Wörter auf „Haus“.|20|2
-Schüttle 6 Leuten die Hand und sag dabei jedes Mal einen anderen Gruß.|25|2
+Schüttle reihum 6 Mal eine Hand und sag dabei jedes Mal einen anderen Gruß.|25|2
 Schreibe die Zahlen von 1 bis 20 rückwärts auf.|30|2
 Bringe 4 Dinge, deren Namen mit K beginnen.|30|2
 Drehe dich dreimal und tippe danach sofort auf drei Gegenstände, die die Gruppe nennt.|20|2

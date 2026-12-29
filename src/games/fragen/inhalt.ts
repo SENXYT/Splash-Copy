@@ -39,7 +39,7 @@ export const pakete: Paket<Frage>[] = [
   { id: 'alltag', name: 'Alltag', items: L(`
 1|Welche Hausarbeit würdest du gegen jede Summe eintauschen?|Wer soll sie stattdessen machen?
 1|Was ist dein seltsamstes Ritual vor dem Einschlafen?|Was passiert, wenn du es weglässt?
-1|Welches Lied ertappst du dich beim Mitsingen, obwohl du es nicht magst?|Singst du uns eine Zeile vor?
+1|Bei welchem Lied ertappst du dich beim Mitsingen, obwohl du es nicht magst?|Singst du uns eine Zeile vor?
 1|Was liegt seit Ewigkeiten auf deinem Stuhl, Tisch oder Boden?|Wann wird es seinen Platz finden?
 2|Woran merken andere, dass du gerade gestresst bist?|Was hilft dir dann wirklich?
 2|Welche kleine Sache macht deinen Tag sofort besser?|Wann hattest du sie zuletzt?

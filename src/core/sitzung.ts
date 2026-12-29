@@ -44,7 +44,7 @@ export function makeG(m: GameModule): G {
     get scores() { return s().scores; }, get rundenPunkte() { return s().rundenPunkte; },
     name: id => s().players.find(p => p.id === id)?.name ?? '?',
     set(p) { if (!S) return; S.state = { ...S.state, ...(typeof p === 'function' ? p(S.state) : p) }; neu(); },
-    draw: (n = 1, f) => ziehen(s().gameId, m, n, s().settings.schwierigkeit ?? 0, f),
+    draw: (n = 1, f, weich) => ziehen(s().gameId, m, n, s().settings.schwierigkeit ?? 0, f, weich),
     punkt(id, n) { if (!S || !n) return; for (const i of Array.isArray(id) ? id : [id]) { S.scores[i] = (S.scores[i] ?? 0) + n; S.rundenPunkte[i] = (S.rundenPunkte[i] ?? 0) + n; } neu(); },
     shuffle, pick: a => a[Math.floor(Math.random() * a.length)], sfx, buzz: vibrieren,
     istLetzte: () => istLetzte(s()),

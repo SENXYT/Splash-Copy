@@ -81,7 +81,7 @@ export const pakete: Paket<Aufgabe>[] = [
 2|Halte die Arme seitlich ausgestreckt und lächle dabei, als wäre es ganz leicht.|45
 3|Stell dich in die Mitte und lass dich eine halbe Minute lang anschauen, ohne eine Miene zu verziehen.|30
 2|Nenne fünf Dinge, die du an dir selbst magst.|30
-3|Imitiere eine Person aus der Runde freundlich, bis alle sie erkennen. Nur mit ihrem Einverständnis.|45`)] },
+3|Halte eine feurige Rede darüber, warum Kartoffeln gefeiert werden sollten.|45`)] },
   { id: 'erinnerung', name: 'Erinnerungen', items: [...L('W', `
 1|Was ist deine früheste Erinnerung?
 1|Welches Spielzeug hast du als Kind nie aus der Hand gelegt?

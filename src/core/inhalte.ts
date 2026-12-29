@@ -19,12 +19,13 @@ export function allePakete(game: string, m: GameModule): Paket[] {
   const e = (db.eigene[game] ?? []).map(x => m.eigene?.bauen(x.f)).filter(x => x != null);
   return [...(m.pakete ?? []), ...(e.length ? [{ id: EIGENE, name: 'Eigene', items: e }] : [])];
 }
-export function ziehen(game: string, m: GameModule, n: number, schwer: number, filter?: (t: any, paketId: string) => boolean): Karte[] {
+export function ziehen(game: string, m: GameModule, n: number, schwer: number, filter?: (t: any, paketId: string) => boolean, weich = false): Karte[] {
   const alle = allePakete(game, m); let an = alle.filter(p => paketAn(game, p));
   if (!an.length) an = alle.filter(p => !p.saison);
   if (!an.length) an = alle;
   const karten = (ps: Paket[]) => ps.flatMap(p => p.items.map(v => ({ v, paket: p.name, paketId: p.id }))).filter(k => !filter || filter(k.v, k.paketId));
   let pool = karten(an);
+  if (weich && filter && pool.length < n) { filter = undefined; pool = karten(an); }
   if (schwer) { const s = pool.filter(k => k.paketId === EIGENE || (k.v?.d ?? 2) === schwer); if (s.length >= n) pool = s; }
   const alt = db.benutzt[game] ?? [], weg = new Set(alt);
   let aus = shuffle(pool.filter(k => !weg.has(hash(k.v)))).slice(0, n), poolHash: Set<string> | null = null;

@@ -32,9 +32,9 @@ function Knopf() {
 }
 function Reden({ g }: P) {
   const s = g.state, u = useUhr(g, 'reden', g.settings.timer, { auto: true, onEnde: () => { g.sfx('zeitUm'); imposterGewinnt(g, 'zeit'); } });
-  const reihe = g.players.filter(p => !s.gefunden.includes(p.id)), dran = reihe[s.dran % reihe.length];
+  const n = g.players.length, ab = (i: number) => { while (s.gefunden.includes(g.players[i % n].id)) i++; return i % n; }, platz = ab(s.dran), dran = g.players[platz];
   return <Screen ton="farbe" klasse="g-buzzer-reden" titel={`Runde ${g.runde}${s.imp.length > 1 ? ` · noch ${offen(g).length} Imposter` : ''}`}
-    fuss={<Btn t="hinweis" art="neben" onClick={() => g.set({ dran: s.dran + 1 })}>Nächster Hinweis</Btn>}>
+    fuss={<Btn t="hinweis" art="neben" onClick={() => g.set({ dran: platz + 1 })}>Nächster Hinweis</Btn>}>
     <div class="g-buzzer-dran"><span class="nur">Ein Hinweis von</span><Fit max={120}>{dran.name}</Fit></div>
     <button type="button" class="g-buzzer-knopf" data-t="buzz" aria-label="Buzzern" onClick={() => { g.sfx('buzzer'); g.buzz(120); g.set({ phase: 'wer' }); }}>
       <Knopf /><span class="h">Erkannt!</span></button>

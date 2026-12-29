@@ -112,7 +112,7 @@ Wie breit ist ein Fußballtor?|7,32|m|Das entspricht acht englischen Yards.|2
 Wie hoch ist ein Fußballtor?|2,44|m|Acht englische Fuß.|2
 In welcher Höhe hängt ein Basketballkorb?|3,05|m|Zehn Fuß.|2
 Wie lang ist ein Tennisplatz?|23,77|m|Seit dem 19. Jahrhundert unverändert.|3
-Wie lang ist eine Tischtennisplatte in Zentimetern?|274|cm|Ihre Höhe: 76 Zentimeter.|3
+Wie lang ist eine Tischtennisplatte in Zentimetern?|274|cm|In der Mitte teilt ein Netz sie in zwei gleiche Hälften.|3
 Wie hoch ist ein Tischtennistisch in Zentimetern?|76|cm|Das Netz darüber ist gut 15 Zentimeter hoch.|3
 Welchen Durchmesser hat ein Tischtennisball in Millimetern?|40|mm|Früher waren es 38.|2
 Wie lang ist ein Volleyballfeld?|18|m|Zwei Quadrate mit je neun Metern.|2
@@ -126,7 +126,7 @@ Wie viele Punkte bringt beim Snooker ein perfektes Maximum-Break?|147|Punkte|15 
 Wie viele Hürden stehen auf der Strecke beim 110-Meter-Hürdenlauf?|10|Hürden|Umwerfen ist erlaubt, kostet aber Zeit.|3
 Welchen Radius hat der Mittelkreis auf dem Fußballplatz?|9,15|m|Das ist auch der Mindestabstand beim Freistoß.|3
 Wie viele Meter ist eine Runde auf einer normalen Leichtathletikbahn?|400|m|Gemessen auf der Innenbahn.|1
-Wie breit ist eine Tischtennisplatte in Zentimetern?|152,5|cm|Und 274 Zentimeter lang.|3
+Wie breit ist eine Tischtennisplatte in Zentimetern?|152,5|cm|Ein weißer Strich halbiert sie fürs Doppel.|3
 Wie hoch ist ein Tennisnetz in der Mitte, in Zentimetern?|91,4|cm|An den Pfosten ist es höher.|3
 Welchen Innendurchmesser hat ein Basketballring in Zentimetern?|45|cm|Der Ball ist gut halb so breit.|3
 Wie viele Zahlenfelder hat eine Dartscheibe rundherum?|20|Felder|Sie sind absichtlich durcheinander angeordnet.|2

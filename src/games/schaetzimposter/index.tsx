@@ -72,7 +72,7 @@ const spiel: GameModule<S, Schaetz> = {
     { key: 'einheit', label: 'Einheit für den Imposter', hilfe: 'Er sieht, ob es um Meter, Tage oder Stück geht', typ: 'schalter', std: 1 },
     { ...timer(120, 0, 600, 30), label: 'Diskussion', null: 'aus' }, runden(5), ziel(), schwierigkeit(),
   ],
-  regeln: ['Alle bekommen dieselbe Schätzfrage, nur der Imposter nicht. Er schätzt blind.', 'Jeder gibt geheim eine Zahl ein. Danach stehen alle Zahlen mit Namen da, die Frage nicht.', 'Diskutiert und stimmt ab, wer blind geschätzt hat.', 'Erwischt ihr den Imposter, bekommt jeder andere 2 Punkte. Sonst bekommt er 3.', 'Wer am nächsten an der richtigen Zahl lag, bekommt 1 Punkt dazu.'],
+  regeln: ['Alle bekommen dieselbe Schätzfrage, nur der Imposter nicht. Er schätzt blind.', 'Jeder gibt geheim eine Zahl ein. Danach stehen alle Zahlen mit Namen da, die Frage nicht.', 'Diskutiert und stimmt ab, wer blind geschätzt hat.', 'Erwischt ihr den Imposter, bekommt jeder andere 2 Punkte. Sonst bekommt er 3.', 'Wer von den anderen am nächsten an der richtigen Zahl lag, bekommt 1 Punkt dazu.'],
   pakete,
   eigene: {
     felder: [{ key: 'q', label: 'Schätzfrage' }, { key: 'z', label: 'Richtige Zahl', typ: 'zahl' }, { key: 'e', label: 'Einheit', optional: true }],

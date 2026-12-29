@@ -39,6 +39,14 @@ async function app({ w = 390, h = 780, gross = false, n = 5, sw = 'block' } = {}
   for (let i = 0; i < 5; i++) { await d.p.mouse.move(g.x + 90, g.y + 90); await d.p.mouse.down(); await d.p.waitForTimeout(130); await d.p.mouse.up(); await d.p.waitForTimeout(60); const f = await d.t('weiter').boundingBox(); await d.p.mouse.click(f.x + 60, f.y + 20); await d.p.waitForTimeout(120); if (i === 4) { await d.p.mouse.click(f.x + 60, f.y + 20); await d.p.waitForTimeout(200); r = (await d.p.locator('.fuss').innerText()).toLowerCase().includes('abstimmen'); } }
   ok(r, 'Doppeltipp auf "Los geht’s" überspringt die Diskussion nicht'); await d.c.close();
 }
+{ // 3b. Zeitablauf unter dem Finger: im Takt weitertippen überspringt den Knall nicht
+  for (const takt of [350, 500, 900]) {
+    const a = await app({ n: 5 }); await a.p.evaluate(() => localStorage.setItem('splashh-tempo', 6)); await a.spiel('bombe'); const w = a.p.viewportSize();
+    for (let i = 0; i < 80 && !(await a.t('opfer').count()); i++) { await a.p.mouse.click(w.width / 2, 735); await a.p.waitForTimeout(takt); }
+    await a.p.mouse.click(w.width / 2, 735); await a.p.waitForTimeout(100); ok(await a.t('opfer').count() === 1, `Bombe, Tippen alle ${takt} ms: Knall bleibt stehen`);
+    await a.p.waitForTimeout(1600); await a.t('naechste').click(); await a.p.waitForTimeout(100); ok(await a.t('opfer').count() === 0, 'danach geht es weiter'); await a.c.close();
+  }
+}
 { // 4. Nach App-Wechsel ist eine geheime Eingabe wieder zu
   const a = await app({ n: 5 }); await a.spiel('schaetzen'); for (let i = 0; i < 4 && !(await a.t('ichbins').count()); i++) { await a.p.locator('.fuss .btn').first().click(); await a.p.waitForTimeout(450); }
   await a.t('ichbins').click(); await a.p.waitForTimeout(450); ok(await a.t('offen').count() === 1, 'Eingabe ist nach "Ich bin’s" offen');

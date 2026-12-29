@@ -14,13 +14,17 @@ interface S {
 }
 const TEAMS = ['Team Rot', 'Team Gelb'];
 const MODI = ['Die anderen erklären. Das Wort selbst ist tabu.', 'Die anderen spielen es vor. Kein Ton!', 'Du bist gemeint. Stell Fragen, die anderen sagen nur Ja oder Nein.'];
+/** Kategorien, die man nicht "sein" kann. Für "Wer bin ich" bleiben sie draußen, solange noch andere an sind. */
+const SACHEN = ['taetig', 'orte', 'karneval', 'sommer', 'weihnachten'];
 const dran = (s: S) => s.reihe[s.i];
 const teamVon = (s: S) => s.teams.findIndex(t => t.includes(dran(s)));
 const richtige = (l: Eintrag[]) => l.filter(e => e.ok).length;
 
+/** Beide Teams gleich oft: Im kleineren ist jemand zweimal dran, jede Runde eine andere Person */
+export const abwechselnd = (teams: string[][], runde: number) => { const n = Math.max(...teams.map(t => t.length)); return Array.from({ length: n }, (_, i) => teams.map(t => t[(i + (t.length < n ? runde - 1 : 0)) % t.length])).flat(); };
 /** Nächstes Wort ziehen, in diesem Zug nichts doppelt */
 function neuesWort(g: G<S, Begriff>, liste: Eintrag[]) {
-  const [k] = g.draw(1, t => !liste.some(e => e.w === t.w));
+  const [k] = g.draw(1, (t, p) => !liste.some(e => e.w === t.w) && (g.settings.modus !== 2 || !SACHEN.includes(p)), true);
   return { wort: k?.v.w ?? '', paket: k?.paket ?? '' };
 }
 /** Im aktuellen Aufbau gerade aus dem Countdown gekommen? Sonst wird das Wort erst auf Knopfdruck gezeigt. */
@@ -159,11 +163,11 @@ const spiel: GameModule<S, Begriff> = {
   eigene: { felder: [{ key: 'w', label: 'Begriff' }], bauen: f => f.w?.trim() ? { w: f.w.trim(), d: 2 } : null, zeigen: t => t.w },
   start(g) {
     const alt = g.state as S | null, leer = { i: 0, liste: [], wort: '', paket: '' };
-    if (alt) return { ...alt, ...leer, phase: 'bereit' };
+    if (alt) return { ...alt, ...leer, phase: 'bereit', reihe: alt.teams.length ? abwechselnd(alt.teams, g.runde) : alt.reihe };
     const ids = g.players.map(p => p.id), mitTeams = g.settings.teams === 2 || (g.settings.teams === 0 && ids.length >= 8);
     if (!mitTeams) return { ...leer, phase: 'bereit', teams: [], reihe: ids };
     const gemischt = g.shuffle(ids), teams = [gemischt.filter((_, i) => i % 2 === 0), gemischt.filter((_, i) => i % 2 === 1)];
-    return { ...leer, phase: 'teams', teams, reihe: gemischt };
+    return { ...leer, phase: 'teams', teams, reihe: abwechselnd(teams, 1) };
   },
   View({ g }) {
     const s = g.state, k = s.phase + s.i;

@@ -50,7 +50,8 @@ export interface G<S = any, T = any> {
   /** Zustand ändern: Teilobjekt oder Funktion. Wird sofort gespeichert. */
   set(p: Partial<S> | ((s: S) => Partial<S>)): void;
   /** n unverbrauchte Inhalte aus den aktiven Kategorien ziehen (merkt sich Verbrauchtes über Spiele hinweg). */
-  draw(n?: number, filter?: (t: T, paketId: string) => boolean): Karte<T>[];
+  /** weich: Der Filter ist nur ein Wunsch. Lieber etwas anderes aus den gewählten Kategorien als Passendes aus abgewählten. */
+  draw(n?: number, filter?: (t: T, paketId: string) => boolean, weich?: boolean): Karte<T>[];
   punkt(id: string | string[], n: number): void;
   shuffle<X>(a: readonly X[]): X[];
   pick<X>(a: readonly X[]): X;

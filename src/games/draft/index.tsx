@@ -71,7 +71,7 @@ function Mannschaft({ g, s, i, klasse }: { g: G; s: S; i: number; klasse?: strin
 function Zeigen({ g }: { g: G<S, Auftrag> }) {
   const s = g.state, i = s.zeig, mit = g.settings.timer > 0, letzte = i === s.parteien.length - 1;
   const u = useUhr(g, 'zeig-' + i, g.settings.timer || 30, { auto: mit, onEnde: () => g.sfx('zeitUm') });
-  return <Screen titel={`Vorstellung ${i + 1} von ${s.parteien.length}`} fuss={<Btn t="weiter" onClick={() => g.set(letzte ? { phase: g.settings.kuer ? 'geheim' : 'kuer' } : { zeig: i + 1 })}>{letzte ? 'Zur Kür' : 'Nächstes Team'}</Btn>}>
+  return <Screen titel={`Vorstellung ${i + 1} von ${s.parteien.length}`} fuss={<Btn t="weiter" onClick={() => g.set(letzte ? { phase: g.settings.kuer && s.parteien.length > 2 ? 'geheim' : 'kuer' } : { zeig: i + 1 })}>{letzte ? 'Zur Kür' : 'Nächstes Team'}</Btn>}>
     <div class="g-draft-pitch"><p class="gro">{s.titel}: Warum ausgerechnet ihr?</p>{mit && <UhrAnzeige u={u} klein />}</div>
     <Mannschaft g={g} s={s} i={i} klasse="g-draft-rein" />
   </Screen>;
@@ -120,7 +120,7 @@ const spiel: GameModule<S, Auftrag> = {
   settings: [
     { key: 'variante', label: 'Markt', typ: 'wahl', std: 0, optionen: [{ wert: 0, label: 'Freier Markt' }, { wert: 1, label: 'Wer zuerst kommt' }] },
     { key: 'teams', label: 'Teams', hilfe: 'Automatisch heißt: ab 7 Leuten in Teams. Bei „Wer zuerst kommt“ höchstens 6 Teams.', typ: 'wahl', std: 0, optionen: [{ wert: 0, label: 'Automatisch' }, { wert: 1, label: 'Jeder für sich' }, { wert: 2, label: 'Zu zweit' }, { wert: 3, label: 'Zu dritt' }, { wert: 4, label: 'Zu viert' }] },
-    { key: 'kuer', label: 'Kür', typ: 'wahl', std: 0, optionen: [{ wert: 0, label: 'Gemeinsam antippen' }, { wert: 1, label: 'Geheim reihum' }] },
+    { key: 'kuer', label: 'Kür', hilfe: 'Bei nur zwei Teams entscheidet ihr immer gemeinsam.', typ: 'wahl', std: 0, optionen: [{ wert: 0, label: 'Gemeinsam antippen' }, { wert: 1, label: 'Geheim reihum' }] },
     { ...timer(30, 0, 120, 10, 'timer', 'Zeit zum Vorstellen'), null: 'aus' }, runden(3), ziel(),
   ],
   regeln: ['Jeder hat 20 $ und holt sich genau 4 Leute für den Auftrag.', 'Freier Markt: Alle wählen nacheinander und geheim. Wer zuerst kommt: offen, jede Figur gibt es nur einmal.', 'Danach stellt jede Partei ihr Team vor und erklärt, warum es klappt.', 'Zum Schluss wird der Sieger gekürt: 3 Punkte. Bei geheimer Wahl bringt jede Stimme 1 Punkt dazu.'],

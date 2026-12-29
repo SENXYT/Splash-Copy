@@ -45,7 +45,7 @@ Sauna|2|Aufgussmeister, Schwitzneuling, Handtuchverleiherin, Stammgast, Masseuri
 Flugzeug|1|Pilotin, Flugbegleiter, Fluggast am Fenster, Vielflieger, Kind auf Erstflug
 Flughafen|1|Sicherheitskontrolleur, Gepäckfahrer, Gestrandete Reisende, Fluglotse, Zollbeamtin
 Bahnhof|1|Schaffnerin, Kioskverkäufer, Pendler, Ansagesprecherin, Kofferschlepper
-ICE|1|Lokführerin, Zugbegleiter, Bordbistro-Kraft, Schläfer, Sitzplatzstreiter
+Schnellzug|1|Lokführerin, Zugbegleiter, Bordbistro-Kraft, Schläfer, Sitzplatzstreiter
 Kreuzfahrtschiff|2|Kapitän, Animateurin, Bordkoch, Urlauber an Deck, Offizierin
 U-Bahn|1|Fahrer, Kontrolleurin, Musiker im Wagen, Tourist mit Stadtplan, Schülerin
 Autobahnraststätte|2|Tankwart, Fernfahrerin, Kaffeeverkäufer, Familie auf Urlaubsfahrt, Toilettenfee

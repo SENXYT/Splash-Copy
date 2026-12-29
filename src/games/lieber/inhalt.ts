@@ -71,7 +71,7 @@ an Decken laufen|über Wasser hüpfen|1
 die Lautstärke von Menschen leiser stellen|das Tempo von langweiligen Momenten vorspulen|3
 dein Aussehen jeden Morgen neu wählen|deine Stimme beliebig verstellen|2`) },
   { id: 'peinlich', name: 'Peinlich', items: L(`
-vor allen laut den falschen Namen rufen|allen begeistert auf den falschen Geburtstag gratulieren|2
+vor allen laut den falschen Namen rufen|allen begeistert zum falschen Geburtstag gratulieren|2
 mit Zahnpasta im Gesicht durch den Tag laufen|mit offenem Hosenstall eine Rede halten|3
 bei jeder Begrüßung einen Knicks machen|bei jedem Abschied salutieren|2
 nur noch flüstern können|nur noch rufen können|3

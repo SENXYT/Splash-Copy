@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { G, GameModule } from '../../core/types';
 import { runden, schwierigkeit, timer, ziel } from '../../core/settings';
+import { allePakete } from '../../core/inhalte';
 import { useUhr } from '../../core/sitzung';
 import { Btn, Fit, Namen, Reihum, Rundenpunkte, Screen, UhrAnzeige, WeiterKnopf, cx } from '../../ui/kit';
 import { pakete, type Ort } from './inhalt';
@@ -118,7 +119,7 @@ const spiel: GameModule<S, Ort> = {
   start(g) {
     const [k] = g.draw(1), l = g.shuffle(g.players), spione = l.slice(0, g.settings.spione).map(p => p.id), r = g.shuffle(k.v.r);
     const rollen = Object.fromEntries(l.slice(spione.length).map((p, i) => [p.id, r[i % r.length]]));
-    return { phase: 'karten', ort: k.v.o, paket: k.paket, rollen, spione, liste: ortsliste(g, k.v.o, k.paketId, [k.v]), beginnt: g.pick(g.players).id };
+    return { phase: 'karten', ort: k.v.o, paket: k.paket, rollen, spione, liste: ortsliste(g, k.v.o, k.paketId, k.paketId === 'eigene' ? allePakete('spion', spiel).find(p => p.id === 'eigene')?.items as Ort[] ?? [k.v] : []), beginnt: g.pick(g.players).id };
   },
   View({ g }) {
     const s = g.state;

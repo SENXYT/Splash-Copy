@@ -59,14 +59,14 @@ function Zug({ g, offen, setOffen }: { g: G<S, Begriff>; offen: boolean; setOffe
   // Nach Schließen und Fortsetzen: Uhr steht, Karte bleibt verdeckt
   useEffect(() => { if (!offen) u.stop(); }, []);
   const naechste = (erg: Erg, rater?: string) => {
-    const [n] = g.draw(1);
+    const [n] = g.draw(1, t => t.w !== s.karte!.w && !s.protokoll.some(z => z.w === t.w));
     g.set(x => ({ protokoll: [...x.protokoll, { w: x.karte!.w, erg, rater }], karte: n.v, kat: n.paket, wer: false, frei: erg === 'weiter' ? x.frei - 1 : x.frei }));
   };
   const treffer = s.protokoll.filter(z => z.erg === 'richtig').length - s.protokoll.filter(z => z.erg === 'verboten').length;
   if (!offen) return <Screen ton="farbe" mitte titel="Pause mitten im Zug" klasse="g-verboten" fuss={<Btn t="karte-zeigen" onClick={() => { setOffen(true); if (!s.wer) u.start(); }}>Karte wieder zeigen</Btn>}>
     <div><span class="nur">Gerät an</span><Fit max={170}>{g.name(erklaert(g))}</Fit></div><p class="gro">Die Ratenden schauen weg.</p></Screen>;
   if (s.wer) return <Screen titel="Wer hat es erraten?" klasse="g-verboten" fuss={<Btn art="neben" t="doch-nicht" onClick={() => { g.set({ wer: false }); u.start(); }}>Doch niemand</Btn>}>
-    <Namen players={g.players.filter(p => p.id !== erklaert(g))} onPick={id => { g.sfx('richtig'); naechste('richtig', id); u.start(); }} />
+    <Namen players={g.players.filter(p => p.id !== erklaert(g) && p.id !== s.teams[(s.dran + 1) % s.teams.length][0])} onPick={id => { g.sfx('richtig'); naechste('richtig', id); u.start(); }} />
   </Screen>;
   return <Screen titel={<span class="g-verboten-kopf"><span>{g.name(erklaert(g))}</span><span class="ziff" data-t="zwischen">{treffer > 0 ? '+' : ''}{treffer}</span></span>} klasse="g-verboten" fuss={<>
     <Btn klasse="g-verboten-ja" t="richtig" onClick={() => { if (s.solo) { u.stop(); g.set({ wer: true }); } else { g.sfx('richtig'); naechste('richtig'); } }}>Richtig</Btn>

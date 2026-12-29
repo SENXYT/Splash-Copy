@@ -11,13 +11,20 @@ export const cx = (...a: (string | false | null | undefined)[]) => a.filter(Bool
 /* ---------- Grundbausteine ---------- */
 /* Doppeltipp-Schutz: Nach einem Schirmwechsel liegt oft ein anderer Knopf unter dem Finger. Ein ANDERER Knopf zählt deshalb erst nach kurzer Zeit. */
 const flott = () => { try { return !!localStorage.getItem('splashh-flott'); } catch { return false; } }; // nur für Roboter-Tests
-let letzter = { text: '', am: 0 };
+let letzter = { text: '', am: 0 }, bedient = 0;
+if (typeof document !== 'undefined') for (const n of ['click', 'input', 'keydown']) document.addEventListener(n, () => { bedient = Date.now(); }, true);
 export function doppelt(e: { currentTarget: any }) {
   const text = (e.currentTarget as HTMLElement)?.textContent ?? '', jetzt = Date.now(), zu = !flott() && text !== letzter.text && jetzt - letzter.am < 380;
   if (!zu) letzter = { text, am: jetzt }; return zu;
 }
-export function Btn({ children, onClick, art = 'haupt', disabled, t, label, klasse }: { children: ComponentChildren; onClick: () => void; art?: 'haupt' | 'neben' | 'still'; disabled?: boolean; t?: string; label?: string; klasse?: string }) {
-  return <button type="button" class={cx('btn', art, klasse)} disabled={disabled} data-t={t} aria-label={label} onClick={e => { if (doppelt(e)) return; sfx('klick'); onClick(); }}>{children}</button>;
+/**
+ * Wechselt der Schirm von selbst (Zeit um), tippt oft gerade jemand auf den alten Knopf. Der neue zählt deshalb erst nach kurzer Zeit.
+ * ruhe: längere Wartezeit in ms, wenn vorher im Takt getippt wird.
+ */
+export function Btn({ children, onClick, art = 'haupt', disabled, t, label, klasse, ruhe }: { ruhe?: number; children: ComponentChildren; onClick: () => void; art?: 'haupt' | 'neben' | 'still'; disabled?: boolean; t?: string; label?: string; klasse?: string }) {
+  const k = `${t}|${typeof children === 'string' ? children : ''}`, da = useRef({ k: '', bis: 0 });
+  if (da.current.k !== k) { const jetzt = Date.now(); da.current = { k, bis: ruhe ? jetzt + ruhe : jetzt - bedient < 60 ? 0 : jetzt + 600 }; }
+  return <button type="button" class={cx('btn', art, klasse)} disabled={disabled} data-t={t} aria-label={label} onClick={e => { if ((Date.now() < da.current.bis && !flott()) || doppelt(e)) return; sfx('klick'); onClick(); }}>{children}</button>;
 }
 /**
  * Plakatzeile: füllt die Breite immer ganz aus, indem Schriftgröße UND Schriftbreite angepasst werden.
@@ -134,7 +141,7 @@ export function Rundenpunkte({ g }: { g: G }) {
   const l = rangliste(S ?? { players: g.players, scores: g.scores });
   return <div class={cx('punkte', l.length > 8 && 'viele')} data-t="punkte">{l.map(x => { const d = g.rundenPunkte[x.id] ?? 0; return <div key={x.id}><span class="pl ziff">{x.platz}</span><span class="nm">{x.name}</span><em class="ziff">{d ? (d > 0 ? '+' : '') + d : ''}</em><b class="ziff">{x.p}</b></div>; })}</div>;
 }
-export function WeiterKnopf({ g, text }: { g: G; text?: string }) { return <Btn t="naechste" onClick={() => g.weiter()}>{g.istLetzte() ? 'Endstand' : text ?? 'Nächste Runde'}</Btn>; }
+export function WeiterKnopf({ g, text, ruhe }: { g: G; text?: string; ruhe?: number }) { return <Btn t="naechste" ruhe={ruhe} onClick={() => g.weiter()}>{g.istLetzte() ? 'Endstand' : text ?? 'Nächste Runde'}</Btn>; }
 
 /* ---------- Auflösungen ---------- */
 export function Stempel({ children, verz = 0 }: { children: string; verz?: number }) {

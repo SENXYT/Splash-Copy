@@ -84,7 +84,7 @@ Du darfst eine Regel abschaffen. Welche?~Du darfst eine neue Regel für alle ein
 Du eröffnest einen Laden. Was verkaufst du?~Du schreibst ein Buch. Worum geht es?
 Welchen Beruf hättest du gern für eine Woche?~Welchen Beruf könntest du niemals machen?
 Wie viele Sprachen würdest du gern sprechen?~Wie viele Zimmer soll dein Traumhaus haben?
-Ein Tag ist unsichtbar. Was machst du?~Ein Tag ohne Strom. Was machst du?
+Du bist einen Tag lang unsichtbar. Was machst du?~Ein Tag ohne Strom. Was machst du?
 Wie alt würdest du gern werden?~In welchem Alter ist man deiner Meinung nach erwachsen?
 Wie viele Minuten überlebst du in einem Gruselfilm?~Wie viele Tage überlebst du allein im Wald?
 Was soll auf deinem Denkmal stehen?~Wie würde deine Autobiografie heißen?
@@ -132,7 +132,7 @@ Wie gut war dein Jahr? Von 0 bis 10.~Wie sehr magst du Feuerwerk? Von 0 bis 10.`
 Wie viele Kugeln Eis isst du an einem heißen Tag?~Wie oft springst du an einem heißen Tag ins Wasser?
 Bei wie viel Grad fühlst du dich am wohlsten?~Ab wie viel Grad jammerst du?
 Was nimmst du immer mit an den See?~Was bringst du zum Grillen mit?
-Wie oft cremst du dich an einem Strandtag ein?~Wie oft im Sommer grillst du im Monat?
+Wie oft cremst du dich an einem Strandtag ein?~Wie oft im Monat grillst du im Sommer?
 Wo verbringst du den Sommer am liebsten?~Wohin flüchtest du, wenn es zu heiß ist?
 Wie viele Mückenstiche sammelst du an einem Sommerabend?~Wie viele Stunden liegst du freiwillig in der Sonne?`) },
 ];

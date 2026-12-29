@@ -101,7 +101,7 @@ function Knall({ g }: { g: G<S, Kat> }) {
     g.set({ ...neueBombe(g), nr: s.nr + 1, halter });
   };
   const nurDiese = { ...g, players: g.players, rundenPunkte: Object.fromEntries(rest.filter(p => p.id !== s.opfer).map(p => [p.id, schluss ? 4 : 1])) } as G;
-  return <Screen ton="farbe" klasse="g-bombe g-bombe-aus" titel="Bumm" fuss={!leben ? <WeiterKnopf g={g} /> : schluss ? <Btn t="naechste" onClick={() => g.ende()}>Endstand</Btn> : <Btn t="naechste" onClick={nochmal}>Nächste Bombe</Btn>}>
+  return <Screen ton="farbe" klasse="g-bombe g-bombe-aus" titel="Bumm" fuss={!leben ? <WeiterKnopf g={g} ruhe={1500} /> : schluss ? <Btn t="naechste" ruhe={1500} onClick={() => g.ende()}>Endstand</Btn> : <Btn t="naechste" ruhe={1500} onClick={nochmal}>Nächste Bombe</Btn>}>
     <div class="g-bombe-plakat"><Stern /><Schnipsel n={26} /><div class="g-bombe-name" data-t="opfer"><Fit max={130}>{g.name(s.opfer)}</Fit></div></div>
     <div class="g-bombe-bilanz"><Striche n={s.striche[s.opfer] ?? 1} />
       <p class="gro">{leben ? (s.leben[s.opfer] > 0 ? `Noch ${s.leben[s.opfer]} Leben.` : 'Kein Leben mehr. Raus!') : 'Ein Strich. Alle anderen bekommen einen Punkt.'}{schluss && ` ${g.name(rest[0].id)} bleibt übrig und bekommt 3 Extrapunkte.`}</p></div>
@@ -115,7 +115,7 @@ const spiel: GameModule<S, Kat> = {
     { key: 'namen', label: 'Name anzeigen', hilfe: 'Aus: Bombe frei weiterreichen, nach dem Knall tippt ihr an, wer sie hatte.', typ: 'schalter', std: 1 },
     { key: 'min', label: 'Kürzeste Lunte', typ: 'zahl', std: 15, min: 5, max: 90, schritt: 5, einheit: 's' },
     { key: 'max', label: 'Längste Lunte', typ: 'zahl', std: 60, min: 10, max: 180, schritt: 5, einheit: 's' },
-    { key: 'leben', label: 'Leben', hilfe: 'Mit Leben spielt ihr, bis nur noch einer übrig ist.', typ: 'zahl', std: 0, min: 0, max: 3, schritt: 1, null: 'aus' },
+    { key: 'leben', label: 'Leben', hilfe: 'Mit Leben spielt ihr, bis nur noch einer übrig ist. Runden und Punkteziel gelten dann nicht.', typ: 'zahl', std: 0, min: 0, max: 3, schritt: 1, null: 'aus' },
     runden(5), ziel(), schwierigkeit(),
   ],
   regeln: ['Wer die Bombe hält, nennt einen Begriff zur Kategorie und gibt sie weiter. Nichts doppelt.', 'Wann sie hochgeht, weiß niemand. Auch die App verrät es nicht.', 'Wer sie beim Knall hat, bekommt einen Strich. Alle anderen bekommen einen Punkt.', 'Mit Leben scheidet aus, wer keines mehr hat. Der Letzte gewinnt 3 Extrapunkte.'],
