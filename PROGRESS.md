@@ -17,6 +17,12 @@ Partyspiele-App (Deutsch, offline, PWA + Android-APK aus einem Code). Arbeitswei
 - Geheimes steht nur im DOM, solange die Karte gehalten wird.
 
 ## Stand Bau
-- [x] Kern (`src/core`), Bausteine (`src/ui`), Startseite, Aufbau, Spielrahmen, Imposter als Vorlage
-- Anleitung für Spielmodule: `docs/SPIEL-BAUEN.md`. Ein Spiel ist fertig, wenn `node e2e/run.mjs <id>` und `npx vitest run` grün sind.
-- Stimme: Skript `tools/stimme.json`, Erzeugung `tools/stimme.py` (Referenz `tools/stimme-referenz.wav`)
+- [x] Kern (`src/core`), Bausteine (`src/ui`), Startseite, Aufbau, Spieler/Gruppen, Rangliste, Tippspiel, eigene Inhalte, Einstellungen
+- [x] Alle 27 Spiele (`src/games/*`) mit Inhalten und Durchspiel-Test (`e2e/games/*`), jeweils mit 3 und 20 Leuten
+- [x] Werwolf-Stimme: 67 Aufnahmen + Nachtklang (`public/stimme`)
+- [x] Offline-PWA, APK lokal (`tools/apk.sh`) und über GitHub Actions
+- [x] Prüfung Kern/Werwolf durch `pruefer`, Funde behoben (`e2e/kern.mjs`)
+- [ ] Prüfung der 26 übrigen Spiele, Funde beheben, letzte APK
+
+## Nicht hier testbar
+Neigungssensor, Vibration, echte Mehrfinger-Berührung, Klang nach Gehör, Fotoauswahl und App-Update auf einem echten Gerät, iPhone.
