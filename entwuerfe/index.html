@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Partyspiele Entwurfswahl</title><meta name="claude:search" content="Auswahlseite für eine deutsche Partyspiele-App: drei Namen mit Logo, drei klickbare Designentwürfe (Plakat, Spielshow, Arcade) mit Startseite, Imposter-Karte und Ergebnis, dazu Hörproben für die Werwolf-Erzählstimme. Man wählt je eine Option und kopiert die Wahl."><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Anybody:wdth,wght@50..150,900&family=Chango&family=Bungee&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#17110f;color:#f4e9d2;font:500 17px/1.45 'Familjen Grotesk',system-ui,sans-serif;overflow-x:clip;color-scheme:dark;padding-bottom:110px}
+section{padding:26px max(4vw,16px);max-width:1320px;margin:auto}h1,h2{font:900 clamp(36px,8vw,52px)/1 Anybody,Impact,sans-serif;font-stretch:70%;margin:0 0 8px}h1+p,h2+p{margin:0 0 18px;max-width:64ch}
+button{font:700 17px 'Familjen Grotesk',sans-serif;color:inherit;background:none;border:2px solid #f4e9d2;min-height:46px;padding:0 16px;cursor:pointer}button[aria-pressed=true]{background:#f4e9d2;color:#17110f}:focus-visible{outline:4px solid #ffd21f;outline-offset:2px}
+.logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}.logos button{padding:22px;display:block;text-align:left;border:4px solid #0000;background:var(--c)}.logos button[aria-pressed=true]{background:var(--c);border-color:#f4e9d2;color:#f4e9d2}.logos svg{display:block;width:100%;max-height:190px}.logos b{display:block;font-size:21px;margin-top:16px}.logos span{font-weight:500}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.about{min-height:3em;margin:0 0 14px;max-width:70ch}
+.dev{height:min(800px,86vh);min-height:600px;width:min(100%,400px);margin:auto;border:8px solid #000;border-radius:30px;overflow:hidden;outline:2px solid #594a40;background:#000}.dev.tab{width:100%;max-width:1120px;height:760px}.dev iframe{border:0;width:100%;height:100%;display:block}
+.dev.full{position:fixed;inset:0;z-index:50;width:100%;max-width:none;height:100%;border:0;border-radius:0;outline:0}#x{display:none;position:fixed;z-index:60;right:0;top:45%;background:#f4e9d2;color:#17110f;writing-mode:vertical-rl;padding:14px 8px}.isfull #x{display:block}
+.v{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;padding:18px 0;border-top:2px solid #594a40;align-items:center}.v audio{width:100%;grid-column:1/-1}.v p{margin:0}
+#sum{position:fixed;left:0;right:0;bottom:0;background:#f4e9d2;color:#17110f;padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:20}#sum button{border-color:#17110f;background:#17110f;color:#f4e9d2;flex:none}.isfull #sum{display:none}
+</style></head><body>
+<section><h1>Welcher Name?</h1><p>Name und Design sind frei kombinierbar. Antippen wählt aus, das Logo erscheint dann auch in den Entwürfen.</p><div class="logos" id="lo"></div></section>
+<section><h2>Welches Design?</h2><p>Echte Seiten: Spiel antippen, Karte halten, weitergeben, abstimmen, Ergebnis ansehen. Namen und Punkte sind Beispiele, jede Kachel startet hier den Imposter.</p>
+<div class="bar" id="ds"></div><p class="about" id="ab"></p><div class="bar" id="sc"></div><div class="dev" id="dev"><iframe id="f" title="Designentwurf"></iframe></div></section>
+<button id="x">Vollbild schließen</button>
+<section><h2>Welche Werwolf-Stimme?</h2><p>Dreimal derselbe Text aus der Nacht. In der App kommen mehrere Varianten pro Satz und eine leise Hintergrundstimmung dazu.</p><div id="vo"></div></section>
+<div id="sum"><span id="st" role="status"></span><button id="cp">Kopieren</button></div>
+<script src="shared.js"></script><script>{
+const $=i=>document.getElementById(i),S={n:null,d:null,v:null};let view='a',tab=false;
+const N=[['schummerlicht','Schummerlicht','Dämmerlicht, in dem gut schummeln ist.','#2a1f1b'],['tusch','Tusch!','Drei Töne Fanfare, dann die Auflösung.','#0f5c55'],['zockolores','Zockolores','Zocken plus Kokolores.','#24281f']];
+const D={a:['A: Nachtclub-Plakat','Siebdruck mit Rasterpunkten und riesiger Schrift, die Startseite ist ein Line-up. Plakat abreißen deckt die Karte auf, zum Schluss kommt der Stempel.','schummerlicht'],b:['B: Spielshow','Bühne mit Vorhang, Glühlampen und Scheinwerfer. Der Vorhang öffnet die Karte, der Scheinwerfer sucht den Imposter.','tusch'],c:['C: Arcade-Halle','Automatenreihe mit Pixelfiguren. Ein dicker Buzzer deckt die Karte auf, das Ergebnis ist ein K.o. mit Bestenliste.','zockolores']};
+const VO=[['Der alte Erzähler','Tiefe Männerstimme, warm und leicht rau, sehr langsam.','stimmen/1.mp3'],['Die Dunkle','Tiefe, samtige Frauenstimme, langsam und etwas unheimlich.','stimmen/2.mp3'],['Die Flüsternde','Hellere Frauenstimme, leise und geheimnisvoll.','stimmen/3.mp3']];
+const pr=(b,x)=>b.setAttribute('aria-pressed',x);
+function draw(){[...$('lo').children].forEach((b,i)=>pr(b,S.n===i));[...$('ds').children].forEach(b=>pr(b,b.dataset.d===view));$('ab').textContent=D[view][1];const c=$('sc').children;c[3].textContent=tab?'Handy-Ansicht':'Tablet-Ansicht';pr(c[5],S.d===view);c[5].textContent=S.d===view?'Design '+view.toUpperCase()+' gewählt':'Design '+view.toUpperCase()+' wählen';document.querySelectorAll('.v button').forEach((b,i)=>{pr(b,S.v===i);b.textContent=S.v===i?'Gewählt':'Wählen'});
+$('st').textContent=txt()}
+const txt=()=>`Name: ${S.n==null?'offen':N[S.n][1]}, Design: ${S.d?S.d.toUpperCase():'offen'}, Stimme: ${S.v==null?'offen':S.v+1}`;
+const load=()=>{$('f').src=view+'.html?name='+(S.n==null?D[view][2]:N[S.n][0])};const post=m=>$('f').contentWindow.postMessage(m,'*');
+N.forEach((n,i)=>{const b=document.createElement('button');b.style.setProperty('--c',n[3]);b.innerHTML=LOGO[n[0]]+`<b>${i+1}. ${n[1]}</b><span>${n[2]}</span>`;b.onclick=()=>{S.n=S.n===i?null:i;post({name:S.n==null?D[view][2]:n[0]});draw()};$('lo').append(b)});
+for(const d in D){const b=document.createElement('button');b.dataset.d=d;b.textContent=D[d][0];b.onclick=()=>{view=d;load();draw()};$('ds').append(b)}
+[['Start',()=>post({go:'home'})],['Karte',()=>post({go:'card'})],['Ergebnis',()=>post({go:'result'})],['',()=>{tab=!tab;$('dev').classList.toggle('tab',tab);draw()}],['Vollbild',()=>{$('dev').classList.add('full');document.body.classList.add('isfull');document.body.style.overflow='hidden'}],['',()=>{S.d=S.d===view?null:view;draw()}]].forEach(([t,f])=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;$('sc').append(b)});
+$('x').onclick=()=>{$('dev').classList.remove('full');document.body.classList.remove('isfull');document.body.style.overflow=''};
+VO.forEach((v,i)=>{const e=document.createElement('div');e.className='v';e.innerHTML=`<button></button><p><b>${i+1}. ${v[0]}</b><br>${v[1]}</p><audio controls preload="metadata" src="${v[2]}"></audio>`;e.querySelector('button').onclick=()=>{S.v=S.v===i?null:i;draw()};$('vo').append(e)});
+$('cp').onclick=()=>navigator.clipboard.writeText(txt()).then(()=>$('cp').textContent='Kopiert',()=>{const r=document.createRange();r.selectNodeContents($('st'));getSelection().removeAllRanges();getSelection().addRange(r);$('cp').textContent='Markiert'});
+draw();load()}
+</script></body></html>
