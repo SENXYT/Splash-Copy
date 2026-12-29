@@ -1,0 +1,32 @@
+.g-fakt-satz{display:flex;flex-direction:column;gap:.7rem;background:var(--p);color:var(--k);padding:1rem;border-bottom:8px solid var(--k)}
+.g-fakt-deko{width:min(46%,14rem);aspect-ratio:1;align-self:flex-end;transform:rotate(-8deg);flex:none}
+.g-fakt-jetzt{background:var(--k);color:var(--gelb);text-align:center;padding:.6rem;transform:rotate(-3deg);animation:g-fakt-knall .3s both}
+.g-fakt-joker{display:flex;align-items:center;gap:.9rem;text-align:left;border:3px dashed var(--k);padding:.6rem .9rem;font-weight:700;min-height:4rem;flex:none}
+.g-fakt-joker b{font-size:2.8rem}.g-fakt-joker[aria-pressed=true]{background:var(--k);color:var(--gelb);border-style:solid}
+/* Bühne mit Fisch */
+.g-fakt-buehne{position:relative;flex:none;display:grid;grid-template-columns:minmax(0,1fr);margin-inline:-1rem;padding:.4rem 1rem .5rem;overflow:hidden;background:#9fd6c2;color:var(--k)}
+.g-fakt-buehne::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#1f6b4f 30%,#0000 34%) 0 0/12px 12px;opacity:.35}
+.g-fakt-buehne>*{position:relative}
+.g-fakt-buehne.klein{background:var(--k);color:var(--gelb)}.g-fakt-buehne.klein::before{display:none}
+.g-fakt-fisch{width:min(78%,19rem);height:auto;max-height:21vh;justify-self:center;overflow:visible;animation:g-fakt-rein .6s both cubic-bezier(.2,1.1,.4,1)}
+.g-fakt-urteil{text-align:center;transform:rotate(-3deg);animation:g-fakt-knall .35s 1.1s both cubic-bezier(.2,1.4,.4,1)}
+.g-fakt-buehne.falsch:not(.klein) .g-fakt-urteil .h{color:#a3200d}
+.g-fakt-buehne.klein .g-fakt-urteil{animation:none}
+.g-fakt-fisch.falsch .g-fakt-bart{transform-origin:110px 70px;animation:g-fakt-ab 1s .8s both cubic-bezier(.5,0,.8,.6)}
+.g-fakt-fisch.falsch .g-fakt-braue{animation:g-fakt-schreck .2s 1.1s both}
+.g-fakt-fisch.falsch .g-fakt-pupille{animation:g-fakt-blick .2s 1.1s both}
+.g-fakt-fisch.echt .g-fakt-bart{transform-origin:66px 94px;animation:g-fakt-zupf 1.1s .5s both}
+@keyframes g-fakt-rein{from{transform:translateX(110%)}}
+@keyframes g-fakt-ab{15%{transform:rotate(-6deg)}to{transform:translate(-14px,150px) rotate(-70deg);opacity:0}}
+@keyframes g-fakt-zupf{0%,100%{transform:none}30%{transform:translateY(16px) scaleY(1.08)}45%{transform:none}65%{transform:translateY(9px)}80%{transform:none}}
+@keyframes g-fakt-schreck{to{transform:translateY(-12px)}}
+@keyframes g-fakt-blick{to{transform:translate(6px,4px)}}
+@keyframes g-fakt-knall{from{transform:scale(3) rotate(-10deg);opacity:0}}
+.g-fakt-erkl{display:flex;flex-direction:column;gap:.4rem;flex:none}.g-fakt-zitat{opacity:.75;font-weight:700;border-left:5px solid var(--gelb);padding-left:.6rem}
+.g-fakt-wer{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex:none;margin-bottom:-.5rem}.g-fakt-wer h2{font-size:1.7rem;font-stretch:70%}
+.g-fakt-alle{border:3px solid currentColor;padding:.4rem 1rem;font-weight:700;min-height:2.8rem}
+.g-fakt-aus .namen{flex:none}
+.g-fakt-tipps{display:flex;flex-wrap:wrap;gap:.35rem;flex:none}
+.g-fakt-tipps span{border:2px solid #8886;padding:.2rem .5rem;font-weight:700;display:flex;gap:.4rem}.g-fakt-tipps b{font-weight:500;opacity:.8}
+.g-fakt-tipps .ok{background:#9fd6c2;border-color:#9fd6c2;color:var(--k)}
+@media(orientation:landscape) and (max-height:540px){.g-fakt-deko{display:none}.g-fakt-buehne{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center}.g-fakt-buehne.klein{grid-template-columns:minmax(0,1fr)}.g-fakt-fisch{max-height:32vh;width:100%}.g-fakt-satz{padding:.6rem .8rem}}

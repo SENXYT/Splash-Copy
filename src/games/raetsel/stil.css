@@ -1,0 +1,39 @@
+.g-raetsel-hin{font-weight:700;flex:none}
+.g-raetsel-geheim{display:flex;flex-direction:column;gap:.6rem;color:var(--p)}.g-raetsel-geheim .etikett{background:var(--rot);color:var(--k)}
+.g-raetsel-geheim p{font-weight:700;font-size:1.15rem;line-height:1.3}.g-raetsel-geheim p.lang{font-size:1.02rem}
+.g-raetsel-mappe{flex:none;display:flex;flex-direction:column;align-items:flex-start}
+.g-raetsel-reiter{background:#d9a441;color:var(--k);font-weight:700;padding:.25rem 1.4rem .1rem .7rem;clip-path:polygon(0 0,88% 0,100% 100%,0 100%)}
+.g-raetsel-mappe .g-raetsel-papier{align-self:stretch;border:.5rem solid #d9a441}
+.g-raetsel-papier{background:var(--p);color:var(--k);padding:.8rem .9rem;display:flex;flex-direction:column;gap:.5rem}
+.g-raetsel-papier h2{font-size:1.7rem;font-stretch:70%;color:#a3200d}
+.g-raetsel-papier .frage{font-size:clamp(1.25rem,5.6vw,2rem);font-weight:700}
+.g-raetsel-stand{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:1.2rem;flex:none}.g-raetsel-stand b{font-size:3rem;color:var(--gelb);vertical-align:-.3rem;font-weight:400}
+.g-raetsel-um{color:var(--rot);font-size:1.6rem;font-stretch:70%;flex:none}
+.g-raetsel-hinweise{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.35rem;flex:none}
+.g-raetsel-hinweise li{display:flex;gap:.6rem;align-items:center;border-left:6px solid var(--gelb);padding:.2rem .6rem;font-weight:700;animation:g-raetsel-zettel .35s both}.g-raetsel-hinweise b{font-size:1.8rem;color:var(--gelb);font-weight:400}
+.g-raetsel-mehr{display:flex;flex-direction:column;gap:.4rem;flex:none;margin-top:auto}
+.g-raetsel-mehr button{border:3px dashed #f4e9d288;min-height:2.8rem;padding:.3rem .8rem;font-weight:700}
+.g-raetsel-antworten{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:.4rem;flex:1 1 100%}
+.g-raetsel-antworten .btn{min-height:4.2rem;padding-inline:.3rem}.g-raetsel-antworten .ja{background:#9fd6c2}.g-raetsel-antworten .egal{font-size:1.15rem}
+.g-raetsel-geloest{flex:1 1 100%}.btn.neben.g-raetsel-geloest{background:var(--gelb)}
+.g-raetsel-wort{position:fixed;inset:0;z-index:20;display:grid;place-items:center;pointer-events:none;background:var(--p);color:var(--k);animation:g-raetsel-wort .8s both}
+.g-raetsel-wort.ja{background:#9fd6c2}.g-raetsel-wort.nein{background:var(--rot)}
+.g-raetsel-wort .h{font-size:min(30vw,40vh);font-stretch:60%}.g-raetsel-wort.unwichtig .h{font-size:min(17vw,30vh)}
+.g-raetsel-frage{font-size:2.4rem;font-stretch:65%;flex:none}
+/* Auflösung: Lampe an, Deckel auf */
+.g-raetsel-lampe{display:block;width:min(100%,20rem);margin:-.3rem auto -1rem;flex:none}
+.g-raetsel-lampe .kegel{opacity:0;animation:g-raetsel-an .7s .3s both steps(5)}.g-raetsel-lampe .birne{animation:g-raetsel-birne .7s .3s both steps(5)}
+.g-raetsel-akte{position:relative;flex:none;perspective:900px;border:.5rem solid #d9a441;background:#d9a441}
+.g-raetsel-kurz{font-size:.95rem;opacity:.7;font-weight:700}.g-raetsel-akte .gro{font-size:1.15rem}
+.g-raetsel-deckel{position:absolute;inset:-.5rem;background:#d9a441;color:var(--k);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;overflow:hidden;transform-origin:0 50%;backface-visibility:hidden;animation:g-raetsel-auf .8s .9s both cubic-bezier(.5,0,.7,1);pointer-events:none}
+.g-raetsel-deckel .art{width:45%;max-width:10rem;aspect-ratio:1;flex:0 1 auto;min-height:0}.g-raetsel-deckel .h{border:4px solid var(--k);padding:.2rem .6rem;font-size:1.6rem;transform:rotate(-5deg)}
+.g-raetsel-ergebnis{flex:none;align-self:center;text-align:center;font-size:2.4rem;font-stretch:65%;background:var(--rot);color:var(--k);padding:.3rem .8rem;max-width:100%;overflow-wrap:anywhere;animation:g-raetsel-schieb .4s 1.7s both}
+.g-raetsel-ergebnis.ok{background:var(--gelb)}
+.g-raetsel-bilanz{text-align:center;font-weight:700;flex:none}
+@keyframes g-raetsel-zettel{from{transform:translateX(-30%);opacity:0}}
+@keyframes g-raetsel-wort{0%{opacity:0;transform:scale(1.3)}18%,75%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes g-raetsel-an{0%{opacity:0}30%{opacity:.5}50%{opacity:.05}100%{opacity:.35}}
+@keyframes g-raetsel-birne{0%{opacity:.15}30%{opacity:1}50%{opacity:.2}100%{opacity:1}}
+@keyframes g-raetsel-auf{to{transform:rotateY(-105deg);opacity:0;visibility:hidden}}
+@keyframes g-raetsel-schieb{from{transform:translateX(110vw) rotate(8deg)}to{transform:rotate(-3deg)}}
+@media(orientation:landscape) and (max-height:540px){.g-raetsel-lampe{display:none}.g-raetsel-antworten{grid-template-columns:1fr 1fr;flex:none}.g-raetsel-antworten .egal{grid-column:1/-1;min-height:3rem}.g-raetsel-antworten .btn{min-height:3.4rem}.g-raetsel-geloest{flex:none}.g-raetsel-papier{padding:.5rem .7rem}.g-raetsel-papier h2{font-size:1.4rem}.g-raetsel-hin{display:none}.g-raetsel-geheim p,.g-raetsel-geheim p.lang{font-size:1rem}}
