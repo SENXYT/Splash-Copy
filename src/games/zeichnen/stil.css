@@ -1,0 +1,44 @@
+/* Begriffswahl */
+.g-zeichnen-karten{flex:1;display:flex;flex-direction:column;gap:.7rem;justify-content:center}
+.g-zeichnen-karten button{background:var(--p);color:var(--k);text-align:left;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.3rem;transform:rotate(-1deg)}
+.g-zeichnen-karten button:nth-child(2){transform:rotate(1deg)}
+.g-zeichnen-karten .h{font-size:clamp(1.8rem,9vw,3.2rem);font-stretch:65%;overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}
+.g-zeichnen-karten small{align-self:flex-start;background:var(--k);color:var(--gelb);font:400 1.5rem/1 'Jersey 10';padding:.2rem .5rem}
+/* Zeichenschirm */
+.g-zeichnen-malen .leib{gap:.5rem;overflow:hidden}
+.g-zeichnen-oben{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex:none}
+.g-zeichnen-spick{background:var(--p);color:var(--k);font-weight:700;min-height:3rem;padding:.3rem .9rem;touch-action:none}
+.g-zeichnen-geheim{position:absolute;left:.6rem;right:.6rem;top:4.6rem;z-index:5;background:var(--c);color:var(--ci);padding:1rem;border:5px solid var(--k);pointer-events:none}
+.g-zeichnen-platz{flex:1;min-height:9rem;position:relative}
+.g-zeichnen-platz canvas{position:absolute;left:0;right:0;top:0;bottom:0;margin:auto;touch-action:none;cursor:crosshair;display:block}
+.g-zeichnen-werkzeug{flex:none;display:flex;flex-direction:column;gap:.4rem}
+.g-zeichnen-farben,.g-zeichnen-zeug{display:grid;grid-template-columns:repeat(6,1fr);gap:.35rem}
+.g-zeichnen-farben button{height:2.7rem;border:3px solid var(--p)}
+.g-zeichnen-farben button[aria-pressed=true]{border:6px solid var(--p);transform:translateY(-4px)}
+.g-zeichnen-zeug button{height:2.9rem;display:grid;place-items:center;background:#33271f;color:var(--p)}
+.g-zeichnen-zeug button[aria-pressed=true]{background:var(--p);color:var(--k)}
+.g-zeichnen-zeug button[disabled]{opacity:.35}
+.g-zeichnen-zeug i{display:block;background:currentColor;border-radius:50%}
+.g-zeichnen-zeug svg{width:1.7rem;height:1.7rem}
+.g-zeichnen-zeug .g-zeichnen-leeren{font-weight:700;font-size:.85rem}
+.g-zeichnen-zeug .g-zeichnen-leeren.sicher{background:var(--rot);color:var(--k)}
+/* Auflösung: Plakat im Rahmen, das Wort wird darüber gepinselt */
+.g-zeichnen-rahmen{position:relative;flex:none;width:min(100%,24rem,52vh);margin:0 auto 1.6rem}
+.g-zeichnen-bild{display:block;width:100%;aspect-ratio:1;border:10px solid var(--k);outline:4px solid var(--p);outline-offset:-14px}
+.g-zeichnen-pinsel{position:absolute;left:-.4rem;right:-.4rem;bottom:-1.4rem;color:var(--p);transform:rotate(-4deg);min-height:4.6rem;display:flex;align-items:center}
+.g-zeichnen-pinsel svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--k);transform-origin:0 50%;animation:g-zeichnen-strich .55s .25s both cubic-bezier(.6,0,.3,1)}
+.g-zeichnen-pinsel>div{position:relative;width:100%;text-align:center;padding:.4rem 1.4rem;animation:g-zeichnen-wort .25s .7s both}
+@keyframes g-zeichnen-strich{from{transform:scaleX(0)}}
+@keyframes g-zeichnen-wort{from{opacity:0;transform:scale(1.5)}}
+@media(orientation:landscape) and (max-height:540px){
+  .g-zeichnen-malen .leib{display:grid;grid-template-columns:minmax(0,1fr) 14rem;grid-template-rows:auto minmax(0,1fr) auto;column-gap:.7rem;padding-bottom:.5rem}
+  .g-zeichnen-malen .fuss{width:10rem;padding-left:0;padding-right:.6rem}
+  .g-zeichnen-malen .fuss .btn{padding:.6rem .3rem;font-size:1.25rem}
+  .g-zeichnen-platz{grid-column:1;grid-row:1/4;min-height:0}
+  .g-zeichnen-oben{grid-column:2;grid-row:1}
+  .g-zeichnen-werkzeug{grid-column:2;grid-row:2/4;justify-content:flex-end}
+  .g-zeichnen-farben{grid-template-columns:repeat(3,1fr)}.g-zeichnen-zeug{grid-template-columns:repeat(3,1fr)}
+  .g-zeichnen-karten{flex-direction:row;align-items:stretch}.g-zeichnen-karten button{flex:1;justify-content:space-between}.g-zeichnen-karten .h{font-size:1.9rem}
+  .g-zeichnen-aus .g-zeichnen-rahmen{width:min(46%,62vh);position:absolute;left:1rem;top:.2rem;margin:0}
+  .g-zeichnen-aus .leib>p,.g-zeichnen-aus .leib>.punkte{margin-left:auto;width:48%;flex:none;grid-template-columns:minmax(0,1fr)}
+}

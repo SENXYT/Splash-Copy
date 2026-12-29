@@ -25,7 +25,7 @@ export function Einstellungen() {
       <div>
         <section class="block"><h2 class="h">Aufräumen</h2>
           <button type="button" class="btn still breit" data-t="vergessen" onClick={() => { save(d => { d.benutzt = {}; }); setM('Erledigt. Alle Fragen und Wörter gelten wieder als neu.'); }}>Gespielte Inhalte vergessen</button>
-          <Sicher t="alles-weg" klasse="btn still breit es-rot" ja="Ja, alles löschen" frage="Spieler, Gruppen, Rangliste, Tippspiel, eigene Inhalte, Einstellungen und das laufende Spiel: alles weg. Wirklich?" onJa={() => { beenden(); ersetzen({}); setM('Alles gelöscht. Splashh ist wieder wie neu.'); }}>Alles löschen</Sicher>
+          <Sicher t="alles-weg" klasse="btn still breit es-rot" ja="Ja, alles löschen" frage="Spieler, Gruppen, Rangliste, Tippspiel, eigene Inhalte, Einstellungen und das laufende Spiel: alles weg. Wirklich?" onJa={() => { beenden(); (ersetzen({}), indexedDB?.deleteDatabase('splashh-bilder')); setM('Alles gelöscht. Splashh ist wieder wie neu.'); }}>Alles löschen</Sicher>
           {meldung && <p class="sp-ok" role="status" data-t="meldung">{meldung}</p>}
         </section>
         <section class="block es-ueber"><h2 class="h">Über</h2>

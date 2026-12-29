@@ -1,0 +1,30 @@
+/* Zwei Seiten im Duell */
+.g-song-duell{display:flex;flex-direction:column;gap:.4rem;margin-block:auto}
+.g-song-seite{border-top:5px solid currentColor;padding-top:.3rem}
+.g-song-seite.dran{background:var(--p);color:var(--k);border-color:var(--k);padding:.3rem .5rem}
+.g-song-gegen{align-self:center;background:var(--k);color:var(--p);padding:.15rem .8rem;font-size:1.6rem;transform:rotate(-4deg)}
+.g-song .g-song-titel{font-weight:700;font-size:1.3rem;overflow-wrap:anywhere;display:block}
+.g-song-eingabe{display:flex;flex-direction:column;gap:.4rem;flex:none}
+.g-song .g-song-klein{font-size:clamp(1.4rem,6vw,2.4rem)}
+/* Wahl: zwei große Flächen */
+.g-song-wahl{flex:1;display:flex;flex-direction:column;gap:.7rem}
+.g-song-stimme{flex:1;display:flex;flex-direction:column;justify-content:center;gap:.3rem;padding:.8rem 1rem;text-align:left;background:var(--c);color:var(--ci);min-height:7rem;border-left:14px solid var(--p)}
+.g-song-stimme[aria-pressed=true]{background:var(--gelb);color:var(--k);border-left-color:var(--rot)}
+/* Auflösung: Platte dreht, Tonarm schwenkt ein, dann steht der Sieger da */
+.g-song-spieler{position:relative;flex:none;width:min(100%,19rem,42vh);aspect-ratio:1.18;margin-inline:auto}
+.g-song-spieler .g-song-platte{position:absolute;left:0;top:0;height:100%;aspect-ratio:1;animation:g-song-dreh 2.4s linear infinite}
+.g-song-arm{position:absolute;right:0;top:0;height:82%;transform-origin:65% 12%;transform:rotate(30deg);animation:g-song-arm .7s .4s cubic-bezier(.5,0,.3,1.2) forwards}
+.g-song-spieler .g-song-weg{display:none}
+.g-song-etikett{font:900 15px 'Anybody Variable',sans-serif;fill:var(--k)}
+.g-song-sieger{display:flex;flex-direction:column;gap:.4rem;opacity:0;animation:g-song-da .35s 1.1s forwards;flex:none}
+.g-song-sieger>div{background:var(--gelb);color:var(--k);padding:.3rem .7rem;transform:rotate(-2deg)}
+@keyframes g-song-dreh{to{transform:rotate(360deg)}}
+@keyframes g-song-arm{to{transform:rotate(-4deg)}}
+@keyframes g-song-da{from{opacity:0;transform:scale(1.6)}to{opacity:1;transform:none}}
+@media(orientation:landscape) and (max-height:540px){
+  .g-song-duell{flex-direction:row;align-items:center}.g-song-seite{flex:1}
+  .g-song-wahl{flex-direction:row}.g-song-stimme{min-height:6rem}
+  .g-song-aus .g-song-spieler{position:absolute;right:.5rem;top:0;width:min(34%,13rem)}
+  .g-song-aus .g-song-sieger,.g-song-aus .punkte,.g-song-aus [data-t=stimmzahl]{width:62%;flex:none}
+  .g-song-aus .punkte.viele{grid-template-columns:minmax(0,1fr)}
+}
