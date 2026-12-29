@@ -1,0 +1,18 @@
+.g-luegner-q{flex:none}
+.g-luegner-liste{display:grid;grid-template-columns:minmax(0,1fr);flex:none}
+.g-luegner-liste>div{display:flex;align-items:baseline;justify-content:space-between;gap:.8rem;border-top:3px solid currentColor;padding:.5rem 0}
+.g-luegner-liste span{font-weight:700;flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g-luegner-liste b{font:900 2rem/1 'Anybody Variable',Impact,sans-serif;font-stretch:72%;text-align:right;overflow-wrap:anywhere}
+.g-luegner-liste.viele{grid-template-columns:repeat(auto-fill,minmax(min(46%,11rem),1fr));column-gap:.8rem}
+.g-luegner-liste.viele>div{flex-direction:column;gap:.1rem;align-items:flex-start;padding:.35rem 0}.g-luegner-liste.viele span{max-width:100%}.g-luegner-liste.viele b{font-size:1.35rem;text-align:left}
+.g-luegner-echt{flex:none;background:var(--k);color:var(--p);margin-inline:-1rem;padding:1.2rem 1rem;animation:g-luegner-klapp .45s both cubic-bezier(.3,1.4,.5,1)}
+.g-luegner-nase{position:relative;flex:none;height:12rem;margin-inline:-1rem;overflow:hidden}
+.g-luegner-nase svg{position:absolute;left:0;bottom:0;height:11.5rem;width:6.8rem;z-index:1}
+.g-luegner-zinken{position:absolute;left:5rem;right:.6rem;top:4.2rem;height:5rem;display:flex;align-items:center;padding:0 1.4rem 0 1.2rem}
+.g-luegner-zinken i{position:absolute;inset:0;background:var(--rot);border:5px solid var(--k);border-left:0;border-radius:0 50% 50% 0/0 100% 100% 0;transform-origin:0 50%;animation:g-luegner-wachs 1.3s .2s both}
+.g-luegner-zinken .fitw{position:relative;text-align:center;animation:g-luegner-name .25s 1.45s both}
+.g-luegner-geheim{flex:none;border-block:3px solid var(--k);padding:.6rem 0;display:flex;flex-direction:column;gap:.2rem}.g-luegner-geheim b{font:800 1.45rem/1.1 'Anybody Variable',Impact,sans-serif;font-stretch:80%}
+@keyframes g-luegner-wachs{0%{transform:scaleX(.08)}18%,30%{transform:scaleX(.34)}48%,62%{transform:scaleX(.62)}84%{transform:scaleX(1.04)}100%{transform:none}}
+@keyframes g-luegner-name{from{transform:scale(.4);opacity:0}}
+@keyframes g-luegner-klapp{from{transform:scaleY(0)}}
+@media(orientation:landscape) and (max-height:540px){.g-luegner-nase{height:8.5rem}.g-luegner-nase svg{height:8.2rem;width:4.8rem}.g-luegner-zinken{left:3.6rem;top:2.9rem;height:3.8rem}.g-luegner-echt{padding-block:.6rem}}

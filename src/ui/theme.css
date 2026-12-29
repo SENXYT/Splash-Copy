@@ -31,7 +31,7 @@ h1,h2,h3,p{margin:0}
 .fuss{flex:none;display:flex;flex-wrap:wrap;gap:.6rem;padding:.6rem calc(1rem + var(--sr)) calc(1rem + var(--sb)) calc(1rem + var(--sl));width:100%;max-width:1000px;margin-inline:auto}
 .ton-farbe{background:var(--c);color:var(--ci)}.ton-papier{background:var(--p);color:var(--k)}
 .ton-farbe::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,var(--cr) 34%,#0000 38%) 0 0/12px 12px;-webkit-mask:linear-gradient(200deg,#0000 30%,#000 130%);mask:linear-gradient(200deg,#0000 30%,#000 130%)}
-.ton-farbe .btn.haupt{background:var(--hb,var(--k));color:var(--hi,var(--p))}.ton-farbe .btn.haupt[disabled]{opacity:.45}.ton-farbe .btn.neben{background:var(--p);color:var(--k)}
+.ton-farbe .btn.haupt{background:var(--hb,var(--k));color:var(--hi,var(--p))}.ton-farbe .btn.haupt[disabled]{opacity:.45}.ton-farbe .btn.neben{background:var(--nb,var(--p));color:var(--k)}
 /* Geheimkarte */
 .wand{position:relative;flex:1;min-height:17rem;width:100%;display:block;text-align:left;touch-action:none;overflow:visible}
 .unter{position:absolute;inset:0;background:var(--c);color:var(--ci);padding:1.2rem;display:flex;flex-direction:column;justify-content:flex-end;gap:.6rem;overflow:hidden}

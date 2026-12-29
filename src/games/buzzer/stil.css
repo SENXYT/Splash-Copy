@@ -1,0 +1,19 @@
+.g-buzzer-reden .leib{justify-content:space-between;gap:.5rem}
+.g-buzzer-dran{flex:none;text-align:center}
+.g-buzzer-knopf{flex:1;min-height:10rem;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:manipulation}
+.g-buzzer-knopf svg{width:min(100%,30rem);flex:1;min-height:0;max-height:24rem}
+.g-buzzer-knopf .h{font-size:clamp(2.6rem,14vw,5.5rem);font-stretch:62%;line-height:1;flex:none}
+.g-buzzer-knopf .g-buzzer-kappe{transition:transform .08s}.g-buzzer-knopf:active .g-buzzer-kappe{transform:translateY(16px)}
+.g-buzzer-uhr{flex:none;width:100%}.g-buzzer-uhr .uhr{text-align:center}
+.g-buzzer-minus{font-size:clamp(4.5rem,28vw,10rem);font-stretch:62%;align-self:center;animation:g-buzzer-ruettel .5s both}
+.g-buzzer-knall{position:relative;flex:none;min-height:min(42vh,19rem);display:flex;flex-direction:column;justify-content:center;margin-inline:-1rem;padding-inline:1rem}
+.g-buzzer-namen{display:flex;flex-direction:column;text-align:center;animation:g-buzzer-raus .4s .75s both cubic-bezier(.2,1.5,.4,1)}
+.g-buzzer-namen .art{width:min(48%,13rem);aspect-ratio:1;margin:.3rem auto 0}
+.g-buzzer-splitter{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
+.g-buzzer-splitter circle{animation:g-buzzer-knall .7s .55s forwards cubic-bezier(.2,.7,.4,1)}
+@keyframes g-buzzer-knall{15%{transform:translate(0,4px)}to{transform:translate(var(--x),var(--y));opacity:0}}
+@keyframes g-buzzer-raus{from{transform:scale(.4);opacity:0}}
+@keyframes g-buzzer-ruettel{0%{transform:scale(2.4);opacity:0}40%{transform:translateX(-14px)}60%{transform:translateX(12px)}80%{transform:translateX(-6px)}}
+@media(orientation:landscape) and (max-height:540px){
+.g-buzzer-reden .leib{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:minmax(0,1fr) auto}.g-buzzer-reden .g-buzzer-dran{align-self:center}.g-buzzer-reden .g-buzzer-knopf{grid-column:2;grid-row:1/3;min-height:0;height:100%}.g-buzzer-knopf .h{font-size:2.4rem}
+.g-buzzer-knall{min-height:8rem}.g-buzzer-namen .art{display:none}.g-buzzer-minus{font-size:4rem}}

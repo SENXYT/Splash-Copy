@@ -1,0 +1,26 @@
+.g-schaetzimposter-q{flex:none;font-size:clamp(1.5rem,6.6vw,2.8rem)}
+.g-schaetzimposter-tippen .leib{gap:.6rem}.g-schaetzimposter-tippen .zahlenfeld{flex:none}.g-schaetzimposter-tippen .zahlenfeld output{font-size:3.2rem;min-height:3.2rem}
+.g-schaetzimposter-tippen .zahlenfeld output small{font-size:1.5rem}
+.g-schaetzimposter-tippen .tasten button{background:var(--k);color:var(--p)}.g-schaetzimposter-tippen .tasten button:active{background:var(--gelb);color:var(--k)}
+.g-schaetzimposter-uhr{flex:none}
+.g-schaetzimposter-liste{display:grid;grid-template-columns:minmax(0,1fr);flex:none}
+.g-schaetzimposter-liste>div{display:flex;align-items:center;justify-content:space-between;gap:.8rem;border-top:3px solid currentColor;min-height:3.6rem}
+.g-schaetzimposter-liste span{font:900 1.5rem/1 'Anybody Variable',Impact,sans-serif;font-stretch:70%;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g-schaetzimposter-liste b{font-size:3.2rem;color:var(--gelb);flex:none;max-width:70%;overflow:hidden}
+.g-schaetzimposter-liste.viele{grid-template-columns:repeat(auto-fill,minmax(min(46%,11rem),1fr));column-gap:.8rem}
+.g-schaetzimposter-liste.viele>div{min-height:2.3rem;gap:.3rem}.g-schaetzimposter-liste.viele span{font-size:1.05rem}.g-schaetzimposter-liste.viele b{font-size:1.9rem}
+.g-schaetzimposter-band{position:relative;flex:none;height:9rem;margin-inline:-1rem}
+.g-schaetzimposter-bahn{position:absolute;left:3.2rem;right:.6rem;top:1.6rem;height:6rem;overflow:hidden;display:flex;align-items:center;padding:1.2rem 1.6rem 0 4rem}
+.g-schaetzimposter-zug{position:absolute;inset:0;background:var(--gelb);border-block:4px solid var(--k);animation:g-schaetzimposter-aus 1.4s .15s both cubic-bezier(.45,0,.25,1)}
+.g-schaetzimposter-bahn .fitw{position:relative;text-align:center;animation:g-schaetzimposter-name .25s 1.5s both}.g-schaetzimposter-zug>i{position:absolute;right:0;top:0;bottom:0;width:.8rem;background:var(--k)}
+.g-schaetzimposter-striche{position:absolute;left:0;top:0;height:20px}
+.g-schaetzimposter-rolle{position:absolute;left:.2rem;top:1.4rem;width:6.4rem;height:6.4rem}
+.g-schaetzimposter-dreh{transform-origin:50px 50px;animation:g-schaetzimposter-dreh 1.4s .15s both cubic-bezier(.45,0,.25,1)}
+.g-schaetzimposter-wahr{flex:none;background:var(--k);color:var(--p);margin-inline:-1rem;padding:1rem;display:flex;flex-direction:column;gap:.5rem}
+.g-schaetzimposter-wahr .frage{font-size:1.5rem}.g-schaetzimposter-antwort{display:flex;align-items:baseline;flex-wrap:wrap;gap:.6rem;color:var(--gelb);font-weight:700;font-size:1.3rem}.g-schaetzimposter-antwort b{font-size:4.6rem}
+@keyframes g-schaetzimposter-name{from{transform:scale(.4);opacity:0}}
+@keyframes g-schaetzimposter-aus{from{transform:translateX(-101%)}}
+@keyframes g-schaetzimposter-dreh{to{transform:rotate(900deg)}}
+@media(orientation:landscape) and (max-height:540px){
+.g-schaetzimposter-tippen .leib{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:start}.g-schaetzimposter-tippen .zahlenfeld{display:flex;gap:.3rem}.g-schaetzimposter-tippen .tasten{grid-template-columns:repeat(6,1fr)}.g-schaetzimposter-q{font-size:1.5rem}
+.g-schaetzimposter-band{height:7rem}.g-schaetzimposter-bahn{top:1rem;height:5rem}.g-schaetzimposter-rolle{width:5.6rem;height:5.6rem;top:.7rem}}

@@ -1,0 +1,16 @@
+.g-spion-fragen .uhr{font-size:clamp(5rem,28vw,9rem)}
+.g-spion-fragen .fuss .btn.haupt,.g-spion-fragen .fuss .btn.neben{flex-basis:100%}
+.g-spion-fragen .fuss .btn.neben{border:3px solid var(--k);font-size:1.15rem}
+.g-spion-uhr{flex:none}
+.g-spion-orte{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,11rem),1fr));margin-inline:-1rem;flex:none}
+.g-spion-orte>*{border-top:3px solid currentColor;border-right:3px solid currentColor;min-height:3.3rem;padding:.35rem .7rem;text-align:left;display:flex;align-items:center;font:800 1.15rem/1.05 'Anybody Variable',Impact,sans-serif;font-stretch:72%;text-transform:uppercase;overflow-wrap:anywhere;hyphens:auto}
+.g-spion-orte button[aria-pressed=true]{background:var(--k);color:var(--p)}
+.g-spion-feld{position:relative;flex:none;display:flex;flex-wrap:wrap;gap:1rem 1.4rem;justify-content:center;align-content:center;min-height:16rem;padding:2.4rem 1rem;margin-inline:-1rem;border-block:5px solid var(--k);overflow:hidden}
+.g-spion-feld .h{font-size:clamp(2rem,10vw,3.6rem);font-stretch:62%;padding:.1em .2em}
+.g-spion-feld.viele{gap:.5rem .9rem;padding-block:1.6rem}.g-spion-feld.viele .h{font-size:clamp(1.3rem,6vw,2.2rem)}
+.g-spion-feld.da .h:not(.an){opacity:.18}.g-spion-feld .h.an{background:var(--k);color:var(--p);animation:g-spion-treffer .35s both}
+.g-spion-lupe{position:absolute;left:-2.95rem;top:-2.95rem;width:7rem;height:7rem;pointer-events:none;z-index:2;transition:transform .38s cubic-bezier(.4,1.3,.5,1)}
+.g-spion-satz{display:flex;flex-direction:column;gap:.5rem;opacity:0;flex:none}.g-spion-satz.da{opacity:1;animation:g-spion-hoch .35s both}
+@keyframes g-spion-treffer{from{transform:scale(2.2)}}
+@keyframes g-spion-hoch{from{transform:translateY(2rem);opacity:0}}
+@media(orientation:landscape) and (max-height:540px){.g-spion-fragen .leib{gap:.3rem}.g-spion-fragen .uhr{font-size:min(16vw,24vh)}.g-spion-fragen .fuss{gap:.4rem}.g-spion-fragen .fuss .btn.haupt,.g-spion-fragen .fuss .btn.neben,.g-spion-fragen .fuss .btn.still{flex:0 0 auto;min-height:2.8rem;padding:.3rem .5rem;font-size:1.1rem}.g-spion-fragen .gro{font-size:1.05rem}.g-spion-feld,.g-spion-feld.viele{min-height:9rem;padding-block:.9rem;gap:.4rem 1rem}}
