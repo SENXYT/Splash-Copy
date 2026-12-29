@@ -1,0 +1,15 @@
+/* Prüft: nach dem ersten Laden läuft die gebaute App ohne Server und ohne Netz, inklusive jedes Spiels.
+   Vorher: npm run build. Aufruf: node e2e/offline.mjs */
+import { createServer } from 'node:http'; import { readFile } from 'node:fs/promises'; import { extname } from 'node:path'; import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const ART = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.json': 'application/json' };
+const srv = createServer(async (q, r) => { const p = decodeURIComponent(new URL(q.url, 'http://x').pathname); try { const f = await readFile('dist' + (p === '/' ? '/index.html' : p)); r.writeHead(200, { 'content-type': ART[p === '/' ? '.html' : extname(p)] ?? 'application/octet-stream' }); r.end(f); } catch { r.writeHead(404); r.end(); } }).listen(4190);
+const b = await chromium.launch(), c = await b.newContext({ viewport: { width: 390, height: 780 } }), p = await c.newPage(); const fehler = [], fremd = [];
+p.on('pageerror', e => fehler.push(e.message)); p.on('request', q => { const u = q.url(); if (/^https?:/.test(u) && !u.startsWith('http://localhost:4190')) fremd.push(u); });
+await p.goto('http://localhost:4190/'); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForFunction(async () => { const n = (await Promise.all((await caches.keys()).map(async k => (await (await caches.open(k)).keys()).length))).reduce((a, x) => a + x, 0); const v = window.__n; window.__n = n; return n > 20 && v === n; }, null, { polling: 1500, timeout: 60000 });
+const ids = await p.evaluate(() => [...document.querySelectorAll('[data-t^="spiel-"]')].map(e => e.dataset.t.slice(6)));
+srv.closeAllConnections(); srv.close(); await c.setOffline(true); await p.reload(); await p.waitForSelector('[data-t^="spiel-"]');
+let ok = 0; for (const id of ids) { await p.goto('http://localhost:4190/#/spiel/' + id).catch(() => { }); await p.waitForTimeout(150); const t = await p.evaluate(() => document.body.innerText); if (/nicht öffnen|noch nicht/i.test(t) || t.length < 60) fehler.push(id + ': ' + t.slice(0, 80)); else ok++; }
+const ton = await p.evaluate(async () => { const r = []; for (const f of ['nacht', 'einschlafen-1', 'aufwachen-1']) { try { r.push(f + ' ' + (await fetch('stimme/' + f + '.mp3')).status); } catch (e) { r.push(f + ' fehlt'); } } return r; });
+const bytes = await p.evaluate(async () => { let s = 0, n = 0; for (const k of await caches.keys()) { const x = await caches.open(k); for (const q of await x.keys()) { s += (await (await x.match(q)).arrayBuffer()).byteLength; n++; } } return n + ' Dateien, ' + (s / 1e6).toFixed(1) + ' MB'; });
+console.log(`offline: ${ok}/${ids.length} Spiele, Ton: ${ton.join(', ')}, Zwischenspeicher ${bytes}`); if (fremd.length) console.log('Fremde Aufrufe:', fremd); if (fehler.length) { console.log(fehler.join('\n')); process.exitCode = 1; } await b.close();

@@ -15,7 +15,7 @@ input,textarea{-webkit-user-select:text;user-select:text}:focus-visible{outline:
 h1,h2,h3,p{margin:0}
 .h{font-family:'Anybody Variable',Impact,sans-serif;font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:.012em}
 .ziff{font-family:'Jersey 10',monospace;font-weight:400;line-height:.9;letter-spacing:.02em;font-variant-numeric:tabular-nums}
-.fitw{display:block;flex:none;width:100%;overflow:hidden;padding-block:.04em}.fit{display:inline-block;transform-origin:0 50%;max-width:none;overflow-wrap:anywhere;hyphens:auto}
+.fitw{display:block;flex:none;width:100%;overflow:hidden;overflow:clip visible;padding-block:.3rem .04em}.fit{display:inline-block;transform-origin:0 50%;max-width:none;overflow-wrap:anywhere;hyphens:auto}
 .art{display:block;overflow:visible;filter:drop-shadow(.4rem .3rem 0 var(--cr))}
 .nur{display:block;font-weight:700;font-size:1.15rem}
 .frage{font-family:'Anybody Variable',Impact,sans-serif;font-weight:800;font-stretch:78%;line-height:1.06;text-wrap:balance;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}

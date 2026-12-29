@@ -1,0 +1,62 @@
+/* Szene: Dorf steht auf dem unteren Rand, die Fußleiste ist der Boden */
+.g-werwolf-szene .leib{max-width:none;padding-bottom:0}
+.g-werwolf-szene .leib>:not(.g-werwolf-dorf,.g-werwolf-mond,.g-werwolf-sonne,.g-werwolf-nachtblatt,.g-werwolf-tagblatt){width:100%;max-width:960px;margin-inline:auto;flex:none}
+.g-werwolf-szene .fuss{max-width:none;background:var(--k);justify-content:center}
+.g-werwolf-szene .fuss .btn{max-width:940px;background:var(--gelb);color:var(--k)}
+.g-werwolf-dorf{display:block;flex:0 1 auto;width:calc(100% + 2rem);height:min(38vw,34vh);min-height:5.2rem;margin:auto -1rem 0;overflow:visible;color:var(--k)}
+.g-werwolf-dorf .haus{fill:currentColor}.g-werwolf-dorf .loch{fill:#2a201b}.g-werwolf-dorf .licht{fill:var(--gelb)}.g-werwolf-dorf .kreuz{stroke:currentColor;stroke-width:2;fill:none}
+.g-werwolf-dorf .geht{animation:g-werwolf-aus .7s both steps(5)}.g-werwolf-dorf .kommt{animation:g-werwolf-an .3s both steps(3)}
+@keyframes g-werwolf-aus{20%{opacity:.3}45%{opacity:.9}60%{opacity:.2}75%{opacity:.6}to{opacity:0}}@keyframes g-werwolf-an{from{opacity:0}}
+.g-werwolf-mond,.g-werwolf-sonne{display:block;overflow:visible}.g-werwolf-mond{fill:var(--gelb)}.g-werwolf-mond .krater{fill:#17110f22}
+.g-werwolf-sonne{fill:var(--rot)}.g-werwolf-sonne .strahl{fill:var(--gelb)}
+.g-werwolf-text{font-family:'Anybody Variable',Impact,sans-serif;font-weight:800;font-stretch:80%;font-size:clamp(1.3rem,6vw,2.4rem);line-height:1.12;text-wrap:balance;min-height:3.4em;-webkit-hyphens:auto;hyphens:auto}
+
+/* Lange Seiten scrollen, statt ihre Überschrift zusammenzudrücken */
+.g-werwolf-fest .leib>*{flex-shrink:0}
+/* Aufstellung */
+.g-werwolf-zeichen{display:block;flex:none;width:2.4rem;height:2.4rem;--l:var(--c)}
+.g-werwolf-bestand{list-style:none;margin:0 -1rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}.g-werwolf-bestand li{display:flex;align-items:center;gap:.8rem;padding:.35rem 1rem;border-top:3px solid currentColor}.g-werwolf-bestand b{font-size:2.6rem;min-width:1.6rem;text-align:center;color:var(--gelb)}.g-werwolf-bestand .h{font-size:clamp(1.4rem,7vw,2.2rem);font-stretch:62%}
+/* Geheimkarte */
+.g-werwolf-karte{display:flex;flex-direction:column;gap:.6rem;width:100%}.g-werwolf-karte .g-werwolf-zeichen,.g-werwolf-karte .g-werwolf-herz{width:min(38%,12rem,24vh);height:auto;color:var(--gelb)}
+.g-werwolf-herz{display:block;flex:none;width:1.5rem;color:#f29bb2}
+
+/* Nacht: fast schwarz, damit das Licht niemanden verrät */
+.screen.g-werwolf-nacht{background:#050907;color:#a3977d}
+.g-werwolf-nacht .g-werwolf-dorf{color:#000}.g-werwolf-nacht .g-werwolf-dorf .loch{fill:#0c0f0d}.g-werwolf-nacht .g-werwolf-dorf .licht{fill:#77631a}
+.g-werwolf-nacht .g-werwolf-mond{position:absolute;z-index:-1;right:-12%;bottom:9%;width:min(86vw,62vh);fill:#12291f}.g-werwolf-nacht .g-werwolf-mond .krater{fill:#0c1d16}
+.g-werwolf-nacht.g-werwolf-szene .fuss{background:#000}
+.g-werwolf-neutral{padding-top:min(6vh,3rem);display:flex;flex-direction:column;gap:1rem}
+.btn.g-werwolf-still,.g-werwolf-nacht.g-werwolf-szene .btn.g-werwolf-still{background:#5d5220;color:#050907;min-height:4.4rem}.btn.g-werwolf-still[disabled]{background:#15201b;color:#6d6654}.btn.g-werwolf-still.leise{background:none;border:3px solid #5d5642;color:#a3977d}
+.g-werwolf-nacht .namen button[aria-pressed=true],.g-werwolf-nacht .namen button:active{background:#5d5220;color:#050907}.g-werwolf-nacht .namen button{border-color:#3b3a2e;min-height:4.6rem}.g-werwolf-nacht .namen.viele button{min-height:3.6rem}
+.g-werwolf-frage{font-family:'Anybody Variable',Impact,sans-serif;font-weight:800;font-stretch:75%;font-size:clamp(1.5rem,7vw,2.6rem);line-height:1.05}
+.g-werwolf-zettel{flex:1;display:flex;flex-direction:column;justify-content:center;gap:.8rem}.g-werwolf-zettel .g-werwolf-zeichen{width:min(34%,10rem,24vh);height:auto;--l:#050907}
+.g-werwolf-traenke{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));margin-inline:-1rem;flex:none}.g-werwolf-traenke button{display:flex;align-items:center;gap:1rem;text-align:left;min-height:5.6rem;padding:.6rem 1rem;border-top:3px solid #3b3a2e}.g-werwolf-traenke .g-werwolf-zeichen{width:3.4rem;height:3.4rem;--l:#1f6b4f}.g-werwolf-traenke button+button .g-werwolf-zeichen{--l:#8c2c1b}.g-werwolf-traenke b{display:block;font-size:1.9rem;font-stretch:65%}.g-werwolf-traenke small{font-size:1rem;font-weight:700}.g-werwolf-traenke [aria-pressed=true]{background:#5d5220;color:#050907}.g-werwolf-traenke [disabled]{opacity:.4}
+.feld-innen:has(.g-werwolf-nacht)~.zu{opacity:.4}
+
+/* Nacht wird Tag, Tag wird Nacht: Das alte Plakat wird abgezogen */
+.g-werwolf-nachtblatt,.g-werwolf-tagblatt{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden;display:grid;place-items:center;animation:g-werwolf-hoch 1.1s .55s both cubic-bezier(.7,0,.25,1)}
+.g-werwolf-nachtblatt{background:#050907}.g-werwolf-nachtblatt .g-werwolf-mond{width:min(70vw,60vh)}
+.g-werwolf-tagblatt{background:var(--p);animation-name:g-werwolf-runter}.g-werwolf-tagblatt .g-werwolf-sonne{width:min(120vw,100vh)}
+@keyframes g-werwolf-hoch{to{transform:translateY(-101%)}}@keyframes g-werwolf-runter{to{transform:translateY(101%)}}
+.g-werwolf-morgen .g-werwolf-sonne{position:absolute;z-index:-1;left:50%;bottom:-24%;width:min(150vw,120vh);margin-left:calc(min(150vw,120vh)/-2);animation:g-werwolf-auf 1.6s 1s both cubic-bezier(.2,.9,.3,1)}.g-werwolf-morgen .g-werwolf-sonne .strahl{fill:#ffd21f99}
+@keyframes g-werwolf-auf{from{transform:translateY(60%) rotate(-24deg)}}
+.g-werwolf-tote{display:flex;flex-direction:column;gap:1rem}.g-werwolf-tote>div{display:flex;flex-direction:column}.ton-dunkel .g-werwolf-tote .etikett,.ton-farbe .g-werwolf-tote .etikett{background:var(--p);color:var(--k)}
+/* Umlautpunkte brauchen über der Zeile Platz */
+.g-werwolf-szene .fitw,.g-werwolf-finale .fitw,.g-werwolf-karte .fitw,.g-werwolf-zettel .fitw,.g-werwolf-ziel .fitw,.g-werwolf-fest .fitw{padding-top:.75rem;margin-top:-.5rem}
+.g-werwolf-szene.ton-dunkel:not(.g-werwolf-nacht){background:#0d3a2b}
+/* Jäger */
+.g-werwolf-ziel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem;align-items:center}.g-werwolf-ziel .g-werwolf-zeichen{width:5rem;height:5rem;color:var(--rot);animation:g-werwolf-zielt 1.4s both steps(9)}@keyframes g-werwolf-zielt{from{transform:scale(3) rotate(90deg);opacity:0}}
+
+/* Auflösung: Dorf gewinnt = Kerzen gehen wieder an, Wölfe = Rudel springt übers Dach, Liebe = zwei Fenster und ein Herz */
+.g-werwolf-finale{flex:none;display:flex;flex-direction:column;gap:.2rem}
+.g-werwolf-finale .bild{position:relative;height:min(46vh,24rem);margin:.4rem -1rem 0;overflow:hidden;background:#0d3a2b}
+.g-werwolf-finale .g-werwolf-dorf{position:absolute;inset:auto 0 0;width:100%;height:58%;min-height:0;margin:0}
+.g-werwolf-finale .g-werwolf-mond,.g-werwolf-finale .g-werwolf-sonne{position:absolute;left:50%;top:4%;height:88%;transform:translateX(-50%);animation:g-werwolf-gestirn 1s both cubic-bezier(.2,1,.3,1)}.g-werwolf-finale .g-werwolf-sonne{height:190%;top:-34%}
+@keyframes g-werwolf-gestirn{from{transform:translate(-50%,90%)}}
+.g-werwolf-finale.woelfe .bild{background:#7a1c10}.g-werwolf-finale.niemand .bild{background:#050907}.g-werwolf-finale.niemand .g-werwolf-mond{fill:#5c5747}.g-werwolf-finale.liebende .bild{background:#d9688a}.g-werwolf-finale.dorf .bild{background:#9fd6c2}
+.g-werwolf-rudel{position:absolute;inset:auto 0 26%;display:flex;flex-wrap:wrap-reverse;justify-content:center;gap:0 2%;padding-inline:3%}.g-werwolf-rudel span{display:block;animation:g-werwolf-sprung .45s both cubic-bezier(.2,1.5,.4,1)}.g-werwolf-rudel .g-werwolf-zeichen{width:min(var(--g),9rem);height:min(var(--g),9rem);color:var(--k);--l:var(--rot)}
+@keyframes g-werwolf-sprung{from{transform:translateY(16rem) rotate(20deg)}}
+.g-werwolf-finale .g-werwolf-herz{position:absolute;left:50%;top:9%;width:min(46%,11rem,26vh);margin-left:calc(min(46%,11rem,26vh)/-2);color:var(--rot);animation:g-werwolf-herz .9s .8s infinite steps(3)}@keyframes g-werwolf-herz{30%{transform:scale(1.14)}}
+.g-werwolf-h2{font-size:1.9rem;font-stretch:65%;margin-top:.4rem}
+.g-werwolf-rollen{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));column-gap:1.4rem;flex:none}.g-werwolf-rollen li{display:flex;align-items:center;gap:.6rem;padding:.35rem 0;border-bottom:2px solid #8886;font-weight:700;font-size:1.1rem}.g-werwolf-rollen li>span{margin-left:auto;text-align:right}.g-werwolf-rollen .g-werwolf-zeichen{width:1.7rem;height:1.7rem;--l:var(--k)}.ton-farbe .g-werwolf-rollen .g-werwolf-zeichen{--l:var(--c)}.g-werwolf-rollen .tot b{text-decoration:line-through;text-decoration-thickness:3px}.g-werwolf-rollen .wolf .g-werwolf-zeichen{color:var(--rot)}.g-werwolf-rollen .tot{opacity:.75}
+@media(orientation:landscape) and (max-height:540px){.g-werwolf-szene .fuss,.g-werwolf-nacht.g-werwolf-szene .fuss{background:none;justify-content:flex-end}.g-werwolf-finale{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem;align-items:end}.g-werwolf-finale .bild{grid-column:1/-1}.g-werwolf-text{font-size:1.5rem;min-height:0}.g-werwolf-dorf{height:32vh;min-height:4rem}.g-werwolf-finale .bild{height:56vh}.g-werwolf-karte .g-werwolf-zeichen,.g-werwolf-karte .g-werwolf-herz{display:none}.g-werwolf-neutral{padding-top:0}.g-werwolf-nacht .namen button{min-height:3.4rem}}
